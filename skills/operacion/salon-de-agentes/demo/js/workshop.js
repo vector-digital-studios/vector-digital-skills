@@ -67,7 +67,7 @@
     return d === 1 ? 'ayer' : 'hace ' + d + ' días';
   }
   function hora(iso) {
-    return new Date(iso).toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit', timeZone: 'America/Lima' });
+    return new Date(iso).toLocaleTimeString('es', { hour: '2-digit', minute: '2-digit' });
   }
   function dormir(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
 
@@ -117,7 +117,7 @@
     if (c.estado === 'En proceso') return true;
     var t = new Date(c.ultima_actividad).getTime();
     if (state.periodo === 'hoy') {
-      var hoy = new Date(new Date().toLocaleDateString('en-CA', { timeZone: 'America/Lima' }) + 'T00:00:00-05:00');
+      var hoy = new Date(new Date().toDateString());
       return t >= hoy.getTime();
     }
     return t >= Date.now() - Number(state.periodo) * 86400000;
@@ -378,7 +378,7 @@
   function msLiteras(c, horasDorm) { return new Date(c.ultima_actividad).getTime() + horasDorm * 3600000; }
   function desdeInicioPeriodo() {
     if (state.periodo === 'todo') return -Infinity;
-    if (state.periodo === 'hoy') return new Date(new Date().toLocaleDateString('en-CA', { timeZone: 'America/Lima' }) + 'T00:00:00-05:00').getTime();
+    if (state.periodo === 'hoy') return new Date(new Date().toDateString()).getTime();
     return Date.now() - Number(state.periodo) * 86400000;
   }
 
