@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Salón de agentes · demo</title>
+  <style>
+    :root {
+      --bg-base: #0d0e10; --bg-surface: #16181b; --bg-surface-raised: #1f2226;
+      --border-default: #2a2e33; --border-strong: #3a3f45;
+      --text-primary: #f2f2f2; --text-secondary: #b9bcc2; --text-tertiary: #7d828a;
+      --accent: #FF6A00; --accent-border: rgba(255,106,0,.45); --accent-subtle: rgba(255,106,0,.12);
+      --success: #3DDC84; --warning: #FFB020; --error: #FF4D4F;
+      --font-ui: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --font-data: ui-monospace, "Cascadia Mono", Consolas, monospace;
+      --radius-md: 8px; --radius-lg: 12px; --radius-full: 999px;
+      --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg-base); color: var(--text-primary); font-family: var(--font-ui); }
+    .pillar { max-width: 1200px; margin: 0 auto; padding: var(--space-4); }
+    .pillar-header h2 { margin: 0 0 var(--space-1); font-size: 22px; }
+    .pillar-desc { margin: 0 0 var(--space-3); color: var(--text-secondary); font-size: 14px; }
+    .tab-group { display: inline-flex; gap: 2px; background: var(--bg-surface); border: 1px solid var(--border-default); border-radius: var(--radius-md); padding: 2px; }
+    .tab { background: none; border: 0; color: var(--text-secondary); font: 600 12px var(--font-ui); padding: 6px 10px; border-radius: 6px; cursor: pointer; }
+    .tab--active { background: var(--accent-subtle); color: var(--accent); }
+    .demo-nota { font-size: 12px; color: var(--text-tertiary); margin-top: var(--space-4); }
+    .demo-nota a { color: var(--accent); }
+  </style>
+  <link rel="stylesheet" href="css/workshop.css">
+</head>
+<body>
+  <section class="pillar" id="pillar-workshop">
+    <div class="pillar-header">
+      <h2>⚒️ Salón de agentes</h2>
+      <p class="pillar-desc">Cómo va cada chat del agente: qué está trabajando, qué espera tu respuesta y qué ya terminó (datos inventados)</p>
+    </div>
+    <div class="ws-bar">
+      <span class="ws-gen" id="wsGen">Cargando…</span>
+      <div class="ws-bar-right">
+        <div class="tab-group" id="wsVista" role="tablist" aria-label="Vista">
+          <button class="tab tab--active" data-wsv="lista" type="button" role="tab">LISTA</button>
+          <button class="tab" data-wsv="taller" type="button" role="tab">TALLER</button>
+        </div>
+        <button class="ws-refresh" id="wsRefresh" type="button">↻ Actualizar</button>
+      </div>
+    </div>
+    <div class="ws-quota" id="wsQuota" hidden></div>
+    <details class="ws-help">
+      <summary>¿Qué es la memoria del chat?</summary>
+      <p>Cuánto texto arrastra la conversación (mensajes, respuestas, herramientas e instrucciones). Pasados 150.000 tokens el chat se vuelve lento y caro y conviene uno nuevo con traspaso.</p>
+    </details>
+    <div class="ws-filters">
+      <div class="tab-group" id="wsPeriod" role="tablist" aria-label="Periodo">
+        <button class="tab" data-wsp="hoy" type="button">HOY</button>
+        <button class="tab tab--active" data-wsp="7" type="button">7 DÍAS</button>
+        <button class="tab" data-wsp="30" type="button">30 DÍAS</button>
+        <button class="tab" data-wsp="todo" type="button">HISTORIAL</button>
+      </div>
+      <div class="ws-chips" id="wsChips"></div>
+    </div>
+    <div class="ws-grid" id="wsGrid"></div>
+    <div class="ws-taller" id="wsTaller" hidden></div>
+    <div class="ws-empty" id="wsEmpty" hidden>
+      <span class="ws-empty-icon">🛶</span>
+      <p id="wsEmptyText">No hay chats en este periodo.</p>
+    </div>
+    <p class="demo-nota">Demo: <a href="?vista=taller">salón</a> · <a href="?vista=taller&amp;caido=1">gateway caído</a> · <a href="?vista=lista">lista</a></p>
+  </section>
+  <script>
+    // Configuración de la demo: sin API, datos de ejemplo con fechas desplazadas a «ahora».
+    (function () {
+      var q = new URLSearchParams(location.search);
+      window.WS_DATA_URL = q.get('caido') ? 'data/workshop_caido.json' : 'data/workshop.json';
+      window.WS_API_URL = '';
+      window.WS_REBASE = true;
+      var v = q.get('vista');
+      if (v === 'taller' || v === 'lista') { try { localStorage.setItem('ws-vista', v); } catch (e) {} }
+    })();
+  </script>
+  <script src="js/workshop.js"></script>
+  <script>window.initWorkshop();</script>
+</body>
+</html>

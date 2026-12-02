@@ -2,10 +2,10 @@
 
 [![validar](https://github.com/vector-digital-studios/vector-digital-skills/actions/workflows/validar.yml/badge.svg)](https://github.com/vector-digital-studios/vector-digital-skills/actions/workflows/validar.yml)
 ![licencia MIT](https://img.shields.io/badge/licencia-MIT-FF6A00)
-![skills](https://img.shields.io/badge/skills-17-FF6A00)
+![skills](https://img.shields.io/badge/skills-18-FF6A00)
 ![idioma](https://img.shields.io/badge/idioma-espa%C3%B1ol%20%2B%20English-111214)
 
-**17 skills que usamos de verdad, a diario, en la operación de [Vector Digital Studios](https://github.com/vector-digital-studios)**,
+**18 skills que usamos de verdad, a diario, en la operación de [Vector Digital Studios](https://github.com/vector-digital-studios)**,
 limpiadas para que funcionen en tu máquina. Cada una trae su prueba automática, demo real y documentación en
 español e inglés. Funcionan en **Claude Code, Codex, Hermes Agent** o cualquier agente que lea `SKILL.md`.
 
@@ -31,6 +31,7 @@ regla tiene detrás un incidente que no queremos repetir. No publicamos nada que
 | operación | [v-drop](skills/operacion/v-drop/) | "AirDrop" casero: pasa archivos entre el celular y el PC por tu propio WiFi, sin nube ni cuentas, cero dependencias | 2.0.0 |
 | operación | [disco-c-a-d](skills/operacion/disco-c-a-d/) | Qué llena tu C: y cómo mover proyectos y cachés (npm, uv, Hugging Face…) a otra unidad **sin romper rutas** | 1.0.0 |
 | operación | [itinerario-calendario](skills/operacion/itinerario-calendario/) | Tu semana en Google Calendar: describes la rutina en un JSON, detecta cruces y descripciones vacías **antes** de escribir, no duplica al repetir y lee el calendario de vuelta para demostrar que quedó bien | 1.0.0 |
+| operación | [salon-de-agentes](skills/operacion/salon-de-agentes/) | Dashboard pixel-art: cada chat de tu agente es un puesto en un salón vikingo con 5 estados animados, árbol = gateway y reloj = cuota; lee un solo JSON y viene con demo | 1.0.0 |
 | método | [consejo-decisiones](skills/metodo/consejo-decisiones/) | Un consejo de 9 papeles que delibera a ciegas sobre tus decisiones difíciles (contra la complacencia), con sala sellada y registro de predicciones | 0.3.1 |
 | método | [disciplina-agente](skills/metodo/disciplina-agente/) | Causa raíz antes del arreglo: depuración por pasos, cambios mínimos y acciones correctivas (CAPA) con validador | 1.0.0 |
 | investigación | [backtest-sin-trampas](skills/investigacion/backtest-sin-trampas/) | Investigar estrategias sin autoengaño: pre-registro, bóveda sellada que no se puede espiar, control de sesgos | 1.0.0 |
@@ -90,7 +91,7 @@ auditoría reduce riesgo, no lo elimina. Para reportar un problema de seguridad 
 
 ## English
 
-**17 production-tested skills for AI coding agents** (Claude Code, Codex, Hermes Agent, or anything that reads
+**18 production-tested skills for AI coding agents** (Claude Code, Codex, Hermes Agent, or anything that reads
 `SKILL.md`), written in Spanish with full English sections in every README. Each skill ships with an automated
 self-test, a real demo and no private data. Highlights: **informe-movil** (Markdown → mobile-first HTML report,
 verified at 390 px), **registro-comidas** (log meals by chatting with your agent → JSON + serverless PWA),

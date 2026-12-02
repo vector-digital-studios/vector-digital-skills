@@ -4,13 +4,13 @@
     "name": "Vector Digital"
   },
   "metadata": {
-    "description": "Skills de agentes de IA probadas en producción por Vector Digital, en español: 17 skills en 8 dominios",
+    "description": "Skills de agentes de IA probadas en producción por Vector Digital, en español: 18 skills en 8 dominios",
     "version": "1.1.0"
   },
   "plugins": [
     {
       "name": "completo",
-      "description": "Todas las skills de Vector Digital de una vez (17 skills en 8 dominios)",
+      "description": "Todas las skills de Vector Digital de una vez (18 skills en 8 dominios)",
       "source": "./",
       "strict": false,
       "skills": [
@@ -22,6 +22,7 @@
         "./skills/metodo/disciplina-agente",
         "./skills/operacion/disco-c-a-d",
         "./skills/operacion/itinerario-calendario",
+        "./skills/operacion/salon-de-agentes",
         "./skills/operacion/salud-equipo-windows",
         "./skills/operacion/v-drop",
         "./skills/operacion/vigilancia-camaras",
@@ -64,7 +65,7 @@
     },
     {
       "name": "operacion",
-      "description": "Operación: vigilancia con cámara y Telegram, salud del equipo, liberar C: sin romper rutas y compartir archivos por tu WiFi (V Drop) y planificar tu semana en Google Calendar",
+      "description": "Operación: vigilancia con cámara y Telegram, salud del equipo, liberar C: sin romper rutas y compartir archivos por tu WiFi (V Drop) planificar tu semana en Google Calendar y ver tus chats de agente en un salón pixel-art",
       "source": "./",
       "strict": false,
       "skills": [
@@ -72,7 +73,8 @@
         "./skills/operacion/salud-equipo-windows",
         "./skills/operacion/disco-c-a-d",
         "./skills/operacion/v-drop",
-        "./skills/operacion/itinerario-calendario"
+        "./skills/operacion/itinerario-calendario",
+        "./skills/operacion/salon-de-agentes"
       ]
     },
     {

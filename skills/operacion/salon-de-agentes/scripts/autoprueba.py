@@ -1,0 +1,70 @@
+#!/usr/bin/env python
+"""autoprueba.py — pruebas sin red ni llaves del Salón de agentes. Sale 0 si todo va bien.
+
+1. El JSON de la demo (demo/data/workshop.json y workshop_caido.json) cumple el esquema.
+2. generar_datos.py construye un JSON válido desde el ejemplo y clasifica oficios por palabras clave.
+3. Existen los assets clave (JS, CSS, fuentes con licencia, tramos del salón, sprites y animaciones).
+"""
+import json, os, sys
+from datetime import datetime, timezone
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+RAIZ = os.path.dirname(AQUI)
+DEMO = os.path.join(RAIZ, "demo")
+sys.path.insert(0, AQUI)
+import generar_datos as g  # noqa: E402
+
+fallos = []
+
+
+def check(cond, msg):
+    print(("ok   " if cond else "FALLA ") + msg)
+    if not cond:
+        fallos.append(msg)
+
+
+# 1. datos de la demo
+for nombre, vivo in (("workshop.json", True), ("workshop_caido.json", False)):
+    d = json.load(open(os.path.join(DEMO, "data", nombre), encoding="utf-8"))
+    check(not g.validar(d), f"{nombre} cumple el esquema")
+    check(d.get("gateway", {}).get("vivo") is vivo, f"{nombre}: gateway.vivo = {vivo}")
+    estados = {c["estado"] for c in d["chats"]}
+    check(set(g.ESTADOS.values()) <= estados, f"{nombre}: aparecen los 5 estados")
+
+# 2. generador
+ej = json.load(open(os.path.join(DEMO, "data", "sesiones_ejemplo.json"), encoding="utf-8"))
+ahora = datetime(2026, 1, 15, 12, 0, tzinfo=timezone.utc)
+d = g.construir(ej, ahora=ahora)
+check(not g.validar(d), "generar_datos produce JSON válido")
+check(d["resumen"]["vivos"] + d["resumen"]["archivados"] == len(ej["sesiones"]), "resumen cuadra con las sesiones")
+claves = {c["estacion_clave"] for c in d["chats"]}
+check(len(claves) == 10, f"el ejemplo cubre los 10 oficios ({len(claves)})")
+check(g.clasificar("Forja de la API")[0] == "codigo", "clasifica 'Forja de la API' → codigo")
+check(g.clasificar("Canto del Newsletter")[0] == "textos", "clasifica 'Canto del Newsletter' → textos")
+mini = g.construir([{"id": "x", "nombre": "Prueba", "estado": "en_proceso", "ultima_actividad": "-5d"},
+                    {"id": "y", "nombre": "Vieja", "estado": "realizado", "ultima_actividad": "-5d"}], ahora=ahora)
+check(mini["chats"][0]["estado"] == "En proceso", "en proceso nunca se duerme")
+check(mini["chats"][1]["estado"] == "Dormido", "inactivo > 72 h → Dormido")
+try:
+    g.construir([{"id": "z", "nombre": "Mal", "estado": "inventado"}], ahora=ahora)
+    check(False, "rechaza estados desconocidos")
+except ValueError:
+    check(True, "rechaza estados desconocidos")
+
+# 3. assets
+A = os.path.join(DEMO, "assets", "workshop")
+claves_assets = ["../../index.html", "../../js/workshop.js", "../../css/workshop.css", "manifest.json",
+                 "salon2/Jersey15-Regular.ttf", "salon2/Jersey10-Regular.ttf", "salon2/OFL.txt",
+                 "salon2/a.webp", "salon2/a_frio.webp", "salon2/arbol_vivo.webp", "salon2/arbol_helado.webp",
+                 "salon2/t.webp", "salon2/b.webp", "salon2/bt.webp", "salon2/c.webp", "salon2/cama.webp", "salon2/salon2.json"]
+for slug in ["herreria", "telar", "atalaya", "pintor", "escaldo", "hnefatafl", "tesoro", "consejo", "cuerno", "astillero"]:
+    claves_assets += [f"aldea/{slug}_en_proceso.webp", f"aldea/{slug}_realizado_anim.webp", f"aldea/{slug}_dormido_anim.webp",
+                      f"aldea/{slug}_pendiente_anim.webp", f"aldea/{slug}_error_anim.webp"]
+falta = [f for f in claves_assets if not os.path.exists(os.path.join(A, f))]
+check(not falta, f"existen los {len(claves_assets)} assets clave" + (f" (faltan: {falta})" if falta else ""))
+m = json.load(open(os.path.join(A, "manifest.json"), encoding="utf-8"))
+falta_m = [f for f in m["archivos"] if not os.path.exists(os.path.join(A, f))]
+check(not falta_m, "todo lo del manifiesto existe")
+
+print("\n" + ("TODO OK" if not fallos else f"{len(fallos)} FALLOS"))
+sys.exit(1 if fallos else 0)

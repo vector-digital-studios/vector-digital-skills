@@ -1,0 +1,162 @@
+{
+"hogar_top": [
+118,
+173
+],
+"hogar_bot": [
+118,
+58
+],
+"hogar_tile": [
+118,
+176
+],
+"hogar_frio_tile": [
+118,
+176
+],
+"hogar_frio_top": [
+118,
+173
+],
+"hogar_frio_bot": [
+118,
+58
+],
+"mesa_top": [
+117,
+162
+],
+"mesa_tile": [
+117,
+98
+],
+"mesa_bot": [
+117,
+81
+],
+"mesa_b_top": [
+119,
+136
+],
+"mesa_b_tile": [
+119,
+89
+],
+"mesa_b_bot": [
+119,
+68
+],
+"columna": [
+90,
+308
+],
+"columna_b": [
+87,
+311
+],
+"estrado": [
+503,
+278
+],
+"brasero": [
+48,
+71
+],
+"suelo": [
+315,
+321
+],
+"litera_top": [
+110,
+103
+],
+"litera_tile": [
+110,
+150
+],
+"litera_bot": [
+110,
+51
+],
+"puerta": [
+512,
+285
+],
+"estandarte": [
+36,
+78
+],
+"estandarte_b": [
+37,
+77
+],
+"barril": [
+45,
+49
+],
+"cesta": [
+48,
+49
+],
+"cuerno": [
+64,
+74
+],
+"escudos": [
+43,
+43
+],
+"jabali": [
+63,
+52
+],
+"jabali_b": [
+59,
+46
+],
+"cofre": [
+66,
+59
+],
+"banco_c": [
+69,
+56
+],
+"lanzas": [
+72,
+79
+],
+"caldero": [
+54,
+56
+],
+"escudos_b": [
+64,
+59
+],
+"banquete_top": [
+145,
+165
+],
+"banquete_tile": [
+145,
+100
+],
+"banquete_bot": [
+145,
+82
+],
+"banquete_b_top": [
+152,
+163
+],
+"banquete_b_tile": [
+152,
+106
+],
+"banquete_b_bot": [
+152,
+81
+]
+}
