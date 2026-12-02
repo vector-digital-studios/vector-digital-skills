@@ -3,7 +3,7 @@
 **Cada chat de tu agente de IA es un puesto de trabajo en un gran salón vikingo pixel-art. Ves en dos
 segundos, desde el celular, qué está trabajando, qué te espera, qué terminó, qué falló y qué duerme.**
 
-![Licencia MIT](https://img.shields.io/badge/licencia-MIT-FF6A00) ![Versión 1.1.0](https://img.shields.io/badge/versi%C3%B3n-1.1.0-111214) ![Probado en producción](https://img.shields.io/badge/probado-en%20producci%C3%B3n-3ecf8e) ![Sin dependencias](https://img.shields.io/badge/JS-sin%20dependencias-111214)
+![Licencia MIT](https://img.shields.io/badge/licencia-MIT-FF6A00) ![Versión 1.2.0](https://img.shields.io/badge/versi%C3%B3n-1.2.0-111214) ![Probado en producción](https://img.shields.io/badge/probado-en%20producci%C3%B3n-3ecf8e) ![Sin dependencias](https://img.shields.io/badge/JS-sin%20dependencias-111214)
 
 <p align="center"><img src="docs/salon-vivo.gif" width="400" alt="El salón animado: Yggdrasil de lava detrás de los dos tronos, reloj de arena con la cuota y los primeros puestos con su estado"></p>
 
@@ -44,7 +44,8 @@ uno por uno no escala, y una tabla de texto no se mira.
   investigación = atalaya, finanzas = tesoro…).
 - **5 estados con color fijo** y animación propia: en proceso, pendiente de tu decisión, realizado (✓
   grande), error (brasas) y dormido (Z que suben).
-- **Aprendices** junto al puesto = subagentes trabajando. **Bancos de dormir** para chats inactivos y
+- **Aprendices** junto al puesto = subagentes reales trabajando. Si el agente ya respondió pero dejó un
+  proceso en segundo plano (render, voz), el puesto **sigue trabajando**, sin aprendices. **Bancos de dormir** para chats inactivos y
   **muro de trofeos** para los archivados.
 - **Yggdrasil** detrás de los dos tronos = gateway del agente (lava viva / helado si cae) y **reloj de
   arena** = cuota de uso de 5 h.
@@ -186,7 +187,7 @@ working, what is waiting for you, what is done, what failed and what is asleep.
 - 10 trades (forge, loom, watchtower, shield painter, skald, hnefatafl, treasury, council, horn, shipyard)
   chosen by the chat's topic; 5 states with fixed colors (in progress `#FF6A00`, pending `#FFB020`,
   done `#3DDC84`, error `#FF4D4F`, asleep `#466EC8`), all animated.
-- Apprentices = subagents; sleeping benches = idle chats; trophy wall = archived chats; Yggdrasil behind
+- Apprentices = real subagents only; a background process keeps the station working without apprentices; sleeping benches = idle chats; trophy wall = archived chats; Yggdrasil behind
   the two thrones = agent gateway (living lava / frozen when down); runic hourglass = 5-hour usage quota.
 - Zero-dependency HTML/CSS/JS reading a single `workshop.json`. `scripts/generar_datos.py` turns a
   simple session list into that JSON (keyword-based trade classifier + schema validator), so any agent

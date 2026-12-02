@@ -36,6 +36,17 @@ ej = json.load(open(os.path.join(DEMO, "data", "sesiones_ejemplo.json"), encodin
 ahora = datetime(2026, 1, 15, 12, 0, tzinfo=timezone.utc)
 d = g.construir(ej, ahora=ahora)
 check(not g.validar(d), "generar_datos produce JSON válido")
+
+# trabajo en segundo plano: proceso de fondo = trabajando SIN aprendices; subagente real = aprendiz
+_fb = g.construir([{"id": "p", "nombre": "Proceso", "estado": "realizado", "procesos_fondo": 1, "ultima_actividad": "-5m"},
+                   {"id": "s", "nombre": "Sub", "estado": "realizado", "subagentes": 2, "ultima_actividad": "-5m"},
+                   {"id": "z", "nombre": "Viejo", "estado": "realizado", "procesos_fondo": 1, "ultima_actividad": "-5d"},
+                   {"id": "a", "nombre": "Cerrado", "estado": "realizado", "procesos_fondo": 1, "archivado": True}])
+_c = {c["id"]: c for c in _fb["chats"]}
+check(_c["p"]["estado"] == "En proceso" and _c["p"]["subagentes"] == 0, "proceso de fondo: trabajando sin aprendices")
+check(_c["s"]["estado"] == "En proceso" and _c["s"]["subagentes"] == 2, "subagentes reales: trabajando con aprendices")
+check(_c["z"]["estado"] == "En proceso", "trabajo de fondo vence a Dormido")
+check(_c["a"]["estado"] == "Realizado" and _c["a"]["procesos_fondo"] == 0, "archivado ignora trabajo de fondo")
 check(d["resumen"]["vivos"] + d["resumen"]["archivados"] == len(ej["sesiones"]), "resumen cuadra con las sesiones")
 claves = {c["estacion_clave"] for c in d["chats"]}
 check(len(claves) == 10, f"el ejemplo cubre los 10 oficios ({len(claves)})")

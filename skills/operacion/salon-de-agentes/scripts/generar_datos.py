@@ -8,8 +8,9 @@ Cada sesión necesita como mínimo:
   ultima_actividad   ISO 8601 ("2026-12-02T10:15:00-05:00") o relativo ("-35m", "-4h", "-3d")
   estado             en_proceso | pendiente | realizado | error | dormido  (o la etiqueta completa)
   archivado          true/false
-  subagentes         entero (aprendices junto al puesto)
-Opcionales: titulo, oficio (clave de estación), mensajes, tokens_contexto, ultimo_mensaje, inicio.
+  subagentes         entero: subagentes REALES trabajando para ese chat (= aprendices junto al puesto)
+Opcionales: procesos_fondo (entero: procesos lanzados en segundo plano que siguen vivos — el
+  puesto se ve trabajando pero NO dibuja aprendices), titulo, oficio (clave de estación), mensajes, tokens_contexto, ultimo_mensaje, inicio.
 
 Si no das 'oficio', se clasifica por palabras clave del nombre + título.
 Uso:
@@ -88,7 +89,17 @@ def construir(entrada, gateway_vivo=True, zona="UTC", ahora=None):
         ult = fecha(s.get("ultima_actividad"), ahora)
         estado = estado_de(s["estado"])
         archivado = bool(s.get("archivado", False))
-        if not archivado and estado != "En proceso" and ahora - ult > timedelta(hours=UMBRALES["dormido_horas"]):
+        n_sub = int(s.get("subagentes", 0)) if not archivado else 0
+        n_proc = int(s.get("procesos_fondo", 0)) if not archivado else 0
+        motivo = s.get("motivo_estado")
+        if (n_sub or n_proc) and estado in ("Realizado", "Dormido"):
+            # El agente ya respondió pero dejó trabajo corriendo: el puesto sigue trabajando.
+            # Aprendices solo si hay subagentes reales; un proceso de fondo no es un aprendiz.
+            estado = "En proceso"
+            partes = ([f"{n_proc} proceso" + ("s" if n_proc > 1 else "")] if n_proc else []) + \
+                     ([f"{n_sub} subagente" + ("s" if n_sub > 1 else "")] if n_sub else [])
+            motivo = "Trabajando en segundo plano: " + " y ".join(partes)
+        elif not archivado and estado != "En proceso" and ahora - ult > timedelta(hours=UMBRALES["dormido_horas"]):
             estado = "Dormido"
         tok = int(s.get("tokens_contexto", 0))
         alerta = "roja" if tok >= UMBRALES["roja"] else "ambar" if tok >= UMBRALES["ambar"] else "ok"
@@ -98,7 +109,7 @@ def construir(entrada, gateway_vivo=True, zona="UTC", ahora=None):
             "plataforma": s.get("plataforma", "Agente"), "estacion": est, "tipo": tipo,
             "estacion_clave": clave, "estacion_origen": origen, "estacion_confianza": conf,
             "estacion_dudosa": conf < 0.3, "estacion_alternativa": None,
-            "estado": estado, "motivo_estado": s.get("motivo_estado", MOTIVO[estado]),
+            "estado": estado, "motivo_estado": motivo or MOTIVO[estado],
             "archivado": archivado, "cierre": ult.isoformat(timespec="seconds") if archivado else None,
             "inicio": fecha(s.get("inicio"), ult - timedelta(hours=6)).isoformat(timespec="seconds"),
             "ultima_actividad": ult.isoformat(timespec="seconds"),
@@ -107,7 +118,7 @@ def construir(entrada, gateway_vivo=True, zona="UTC", ahora=None):
             "prompt_traspaso": f"Prepárame un traspaso de «{titulo}» en un solo mensaje: objetivo, decisiones, "
                                "archivos clave, en qué punto quedó y el primer paso.",
             "ultimo_mensaje": s.get("ultimo_mensaje", ""), "ultimo_de": s.get("ultimo_de", "Agente"),
-            "subagentes": int(s.get("subagentes", 0)),
+            "subagentes": n_sub, "procesos_fondo": n_proc,
         })
     vivos = [c for c in chats if not c["archivado"]]
 

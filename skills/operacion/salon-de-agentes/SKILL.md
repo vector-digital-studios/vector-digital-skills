@@ -1,7 +1,7 @@
 ---
 name: salon-de-agentes
 description: "Usar para ver el estado de los chats de un agente como salón pixel-art"
-version: 1.1.0
+version: 1.2.0
 author: Vector Digital
 license: MIT
 metadata:
@@ -30,7 +30,8 @@ qué duerme. Incluye una vista **Lista** con tarjetas animadas por oficio. Demo 
 |---|---|
 | Puesto (10 oficios: herrería, telar, atalaya, pintor, escaldo, hnefatafl, tesoro, consejo, cuerno, astillero) | un chat vivo, en el oficio de su tema |
 | Color del puesto | estado: **en proceso `#FF6A00`**, **pendiente `#FFB020`**, **realizado `#3DDC84`**, **error `#FF4D4F`**, **dormido `#466EC8`** |
-| Aprendices junto al puesto | subagentes trabajando para ese chat |
+| Aprendices junto al puesto | subagentes **reales** trabajando para ese chat (no procesos de fondo) |
+| Puesto trabajando sin aprendices | el agente ya respondió pero dejó un proceso en segundo plano vivo (render, voz, descarga) |
 | Placa de madera | nombre del chat (Jersey 15, OFL) y oficio |
 | Bancos de dormir | chats sin actividad > `umbrales.dormido_horas` (72 h por defecto) |
 | Muro de trofeos | chats archivados (y durmientes de más de 7 días) en el periodo elegido |
@@ -87,8 +88,19 @@ por_estacion_total, alertas}`, `cuota {pct, minutos_restantes, inicio, reinicia,
 Cada chat: `id`, `nombre`, `titulo`, `estado` (`En proceso | Pendiente decisión | Realizado | Error |
 Dormido`), `estacion_clave` (`codigo | video | investig | diseno | textos | juegos | finanzas |
 estrategia | voz | sistema`), `estacion`, `tipo`, `archivado`, `cierre`, `inicio`, `ultima_actividad`,
-`mensajes`, `tokens_contexto`, `alerta` (`ok | ambar | roja`), `subagentes`, `ultimo_mensaje`,
+`mensajes`, `tokens_contexto`, `alerta` (`ok | ambar | roja`), `subagentes`, `procesos_fondo`, `ultimo_mensaje`,
 `prompt_traspaso`. `generar_datos.validar()` comprueba lo imprescindible.
+
+### Trabajo en segundo plano (regla obligatoria del adaptador)
+Un chat cuyo agente ya respondió **no está terminado** si dejó trabajo corriendo. El adaptador debe contar:
+- `procesos_fondo`: procesos lanzados en segundo plano que siguen vivos (comprueba el PID **y** su hora de
+  inicio, para no confundirlo con otro proceso que reutilizó el número).
+- `subagentes`: subagentes/delegaciones en marcha cuyo proceso dueño sigue vivo (si murió, la delegación quedó
+  huérfana y no cuenta).
+
+Si cualquiera es > 0 y el estado sería Realizado o Dormido, pasa a **En proceso** con motivo «Trabajando en
+segundo plano: …». Los **aprendices se dibujan solo con `subagentes`**: un proceso de fondo hace trabajar al
+puesto, pero no es un ayudante. Cuando todo termina, el chat vuelve solo a su estado normal.
 
 ## Reglas de diseño (aprendidas a golpes)
 

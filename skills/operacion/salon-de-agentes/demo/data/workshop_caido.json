@@ -1,7 +1,7 @@
 {
  "version": 1,
- "generado": "2026-12-02T13:58:58-05:00",
- "zona": "America/Lima",
+ "generado": "2026-12-02T17:47:02-05:00",
+ "zona": "UTC",
  "fuente": "generar_datos.py",
  "umbrales": {
   "ambar": 120000,
@@ -22,10 +22,10 @@
   "archivados": 6,
   "por_estado": {
    "Dormido": 5,
-   "En proceso": 3,
+   "En proceso": 4,
    "Error": 1,
    "Pendiente decisión": 3,
-   "Realizado": 4
+   "Realizado": 3
   },
   "por_estacion": {
    "Astillero del drakkar": 2,
@@ -41,10 +41,10 @@
   },
   "por_estado_total": {
    "Dormido": 5,
-   "En proceso": 3,
+   "En proceso": 4,
    "Error": 1,
    "Pendiente decisión": 4,
-   "Realizado": 9
+   "Realizado": 8
   },
   "por_estacion_total": {
    "Astillero del drakkar": 3,
@@ -89,8 +89,8 @@
     "pct": 14.6
    }
   ],
-  "reinicia": "2026-12-02T17:00:58-05:00",
-  "inicio": "2026-12-02T12:00:58-05:00"
+  "reinicia": "2026-12-02T20:49:02-05:00",
+  "inicio": "2026-12-02T15:49:02-05:00"
  },
  "chats": [
   {
@@ -112,8 +112,8 @@
    "motivo_estado": "El agente está trabajando ahora",
    "archivado": false,
    "cierre": null,
-   "inicio": "2026-12-02T07:55:58-05:00",
-   "ultima_actividad": "2026-12-02T13:55:58-05:00",
+   "inicio": "2026-12-02T11:44:02-05:00",
+   "ultima_actividad": "2026-12-02T17:44:02-05:00",
    "mensajes": 214,
    "tokens_contexto": 98000,
    "tokens_caracteres": 49000,
@@ -122,7 +122,8 @@
    "prompt_traspaso": "Prepárame un traspaso de «Endpoints REST y pruebas del backend» en un solo mensaje: objetivo, decisiones, archivos clave, en qué punto quedó y el primer paso.",
    "ultimo_mensaje": "Pasan 41 de 42 pruebas; arreglo la última y te aviso.",
    "ultimo_de": "Agente",
-   "subagentes": 2
+   "subagentes": 2,
+   "procesos_fondo": 0
   },
   {
    "id": "demo-002",
@@ -143,8 +144,8 @@
    "motivo_estado": "El agente está trabajando ahora",
    "archivado": false,
    "cierre": null,
-   "inicio": "2026-12-02T07:46:58-05:00",
-   "ultima_actividad": "2026-12-02T13:46:58-05:00",
+   "inicio": "2026-12-02T11:35:02-05:00",
+   "ultima_actividad": "2026-12-02T17:35:02-05:00",
    "mensajes": 133,
    "tokens_contexto": 131000,
    "tokens_caracteres": 65500,
@@ -153,7 +154,8 @@
    "prompt_traspaso": "Prepárame un traspaso de «Video de lanzamiento de 60 s» en un solo mensaje: objetivo, decisiones, archivos clave, en qué punto quedó y el primer paso.",
    "ultimo_mensaje": "Render de la escena 3 en curso.",
    "ultimo_de": "Agente",
-   "subagentes": 1
+   "subagentes": 1,
+   "procesos_fondo": 0
   },
   {
    "id": "demo-003",
@@ -174,8 +176,8 @@
    "motivo_estado": "Espera tu respuesta",
    "archivado": false,
    "cierre": null,
-   "inicio": "2026-12-02T07:18:58-05:00",
-   "ultima_actividad": "2026-12-02T13:18:58-05:00",
+   "inicio": "2026-12-02T11:07:02-05:00",
+   "ultima_actividad": "2026-12-02T17:07:02-05:00",
    "mensajes": 88,
    "tokens_contexto": 64000,
    "tokens_caracteres": 32000,
@@ -184,7 +186,8 @@
    "prompt_traspaso": "Prepárame un traspaso de «Análisis de mercado trimestral» en un solo mensaje: objetivo, decisiones, archivos clave, en qué punto quedó y el primer paso.",
    "ultimo_mensaje": "¿Uso la fuente A o la B para el gráfico de precios?",
    "ultimo_de": "Agente",
-   "subagentes": 0
+   "subagentes": 0,
+   "procesos_fondo": 0
   },
   {
    "id": "demo-004",
@@ -205,8 +208,8 @@
    "motivo_estado": "Entregó y no queda nada pendiente",
    "archivado": false,
    "cierre": null,
-   "inicio": "2026-12-02T05:58:58-05:00",
-   "ultima_actividad": "2026-12-02T11:58:58-05:00",
+   "inicio": "2026-12-02T09:47:02-05:00",
+   "ultima_actividad": "2026-12-02T15:47:02-05:00",
    "mensajes": 47,
    "tokens_contexto": 31000,
    "tokens_caracteres": 15500,
@@ -215,7 +218,8 @@
    "prompt_traspaso": "Prepárame un traspaso de «Artículo semanal del blog» en un solo mensaje: objetivo, decisiones, archivos clave, en qué punto quedó y el primer paso.",
    "ultimo_mensaje": "Publicado y enlazado en el boletín.",
    "ultimo_de": "Agente",
-   "subagentes": 0
+   "subagentes": 0,
+   "procesos_fondo": 0
   },
   {
    "id": "demo-005",
@@ -236,8 +240,8 @@
    "motivo_estado": "La última tarea falló",
    "archivado": false,
    "cierre": null,
-   "inicio": "2026-12-02T07:33:58-05:00",
-   "ultima_actividad": "2026-12-02T13:33:58-05:00",
+   "inicio": "2026-12-02T11:22:02-05:00",
+   "ultima_actividad": "2026-12-02T17:22:02-05:00",
    "mensajes": 61,
    "tokens_contexto": 158000,
    "tokens_caracteres": 79000,
@@ -246,7 +250,8 @@
    "prompt_traspaso": "Prepárame un traspaso de «Revisión de seguridad del servidor» en un solo mensaje: objetivo, decisiones, archivos clave, en qué punto quedó y el primer paso.",
    "ultimo_mensaje": "El escaneo falló: tiempo de espera agotado.",
    "ultimo_de": "Agente",
-   "subagentes": 0
+   "subagentes": 0,
+   "procesos_fondo": 0
   },
   {
    "id": "demo-006",
@@ -267,8 +272,8 @@
    "motivo_estado": "Espera tu respuesta",
    "archivado": false,
    "cierre": null,
-   "inicio": "2026-12-02T06:58:58-05:00",
-   "ultima_actividad": "2026-12-02T12:58:58-05:00",
+   "inicio": "2026-12-02T10:47:02-05:00",
+   "ultima_actividad": "2026-12-02T16:47:02-05:00",
    "mensajes": 52,
    "tokens_contexto": 40000,
    "tokens_caracteres": 20000,
@@ -277,7 +282,8 @@
    "prompt_traspaso": "Prepárame un traspaso de «Logo y paleta de la marca» en un solo mensaje: objetivo, decisiones, archivos clave, en qué punto quedó y el primer paso.",
    "ultimo_mensaje": "Te dejo tres propuestas de logo, elige una.",
    "ultimo_de": "Agente",
-   "subagentes": 0
+   "subagentes": 0,
+   "procesos_fondo": 0
   },
   {
    "id": "demo-007",
@@ -298,8 +304,8 @@
    "motivo_estado": "Entregó y no queda nada pendiente",
    "archivado": false,
    "cierre": null,
-   "inicio": "2026-12-02T02:58:58-05:00",
-   "ultima_actividad": "2026-12-02T08:58:58-05:00",
+   "inicio": "2026-12-02T06:47:02-05:00",
+   "ultima_actividad": "2026-12-02T12:47:02-05:00",
    "mensajes": 70,
    "tokens_contexto": 52000,
    "tokens_caracteres": 26000,
@@ -308,7 +314,8 @@
    "prompt_traspaso": "Prepárame un traspaso de «Plan estratégico del trimestre» en un solo mensaje: objetivo, decisiones, archivos clave, en qué punto quedó y el primer paso.",
    "ultimo_mensaje": "Plan entregado con hitos y responsables.",
    "ultimo_de": "Agente",
-   "subagentes": 0
+   "subagentes": 0,
+   "procesos_fondo": 0
   },
   {
    "id": "demo-008",
@@ -329,8 +336,8 @@
    "motivo_estado": "Entregó y no queda nada pendiente",
    "archivado": false,
    "cierre": null,
-   "inicio": "2026-12-01T23:58:58-05:00",
-   "ultima_actividad": "2026-12-02T05:58:58-05:00",
+   "inicio": "2026-12-02T03:47:02-05:00",
+   "ultima_actividad": "2026-12-02T09:47:02-05:00",
    "mensajes": 29,
    "tokens_contexto": 22000,
    "tokens_caracteres": 11000,
@@ -339,7 +346,8 @@
    "prompt_traspaso": "Prepárame un traspaso de «Newsletter del lunes» en un solo mensaje: objetivo, decisiones, archivos clave, en qué punto quedó y el primer paso.",
    "ultimo_mensaje": "",
    "ultimo_de": "Agente",
-   "subagentes": 0
+   "subagentes": 0,
+   "procesos_fondo": 0
   },
   {
    "id": "demo-009",
@@ -360,8 +368,8 @@
    "motivo_estado": "El agente está trabajando ahora",
    "archivado": false,
    "cierre": null,
-   "inicio": "2026-12-02T07:08:58-05:00",
-   "ultima_actividad": "2026-12-02T13:08:58-05:00",
+   "inicio": "2026-12-02T10:57:02-05:00",
+   "ultima_actividad": "2026-12-02T16:57:02-05:00",
    "mensajes": 180,
    "tokens_contexto": 121000,
    "tokens_caracteres": 60500,
@@ -370,7 +378,8 @@
    "prompt_traspaso": "Prepárame un traspaso de «Juego de tablero en el navegador» en un solo mensaje: objetivo, decisiones, archivos clave, en qué punto quedó y el primer paso.",
    "ultimo_mensaje": "",
    "ultimo_de": "Agente",
-   "subagentes": 3
+   "subagentes": 3,
+   "procesos_fondo": 0
   },
   {
    "id": "demo-010",
@@ -391,8 +400,8 @@
    "motivo_estado": "Espera tu respuesta",
    "archivado": false,
    "cierre": null,
-   "inicio": "2026-12-02T04:58:58-05:00",
-   "ultima_actividad": "2026-12-02T10:58:58-05:00",
+   "inicio": "2026-12-02T08:47:02-05:00",
+   "ultima_actividad": "2026-12-02T14:47:02-05:00",
    "mensajes": 34,
    "tokens_contexto": 18000,
    "tokens_caracteres": 9000,
@@ -401,7 +410,8 @@
    "prompt_traspaso": "Prepárame un traspaso de «Presupuesto y gastos del mes» en un solo mensaje: objetivo, decisiones, archivos clave, en qué punto quedó y el primer paso.",
    "ultimo_mensaje": "",
    "ultimo_de": "Agente",
-   "subagentes": 0
+   "subagentes": 0,
+   "procesos_fondo": 0
   },
   {
    "id": "demo-011",
@@ -418,21 +428,22 @@
    "estacion_confianza": 0.8,
    "estacion_dudosa": false,
    "estacion_alternativa": null,
-   "estado": "Realizado",
-   "motivo_estado": "Entregó y no queda nada pendiente",
+   "estado": "En proceso",
+   "motivo_estado": "Trabajando en segundo plano: 1 proceso",
    "archivado": false,
    "cierre": null,
-   "inicio": "2026-12-02T01:58:58-05:00",
-   "ultima_actividad": "2026-12-02T07:58:58-05:00",
+   "inicio": "2026-12-02T05:47:02-05:00",
+   "ultima_actividad": "2026-12-02T11:47:02-05:00",
    "mensajes": 41,
    "tokens_contexto": 27000,
    "tokens_caracteres": 13500,
    "tokens_gateway": 27000,
    "alerta": "ok",
    "prompt_traspaso": "Prepárame un traspaso de «Edición de audio del episodio» en un solo mensaje: objetivo, decisiones, archivos clave, en qué punto quedó y el primer paso.",
-   "ultimo_mensaje": "",
+   "ultimo_mensaje": "La voz del episodio ya se está generando.",
    "ultimo_de": "Agente",
-   "subagentes": 0
+   "subagentes": 0,
+   "procesos_fondo": 1
   },
   {
    "id": "demo-012",
@@ -453,8 +464,8 @@
    "motivo_estado": "Sin actividad reciente",
    "archivado": false,
    "cierre": null,
-   "inicio": "2026-11-28T07:58:58-05:00",
-   "ultima_actividad": "2026-11-28T13:58:58-05:00",
+   "inicio": "2026-11-28T11:47:02-05:00",
+   "ultima_actividad": "2026-11-28T17:47:02-05:00",
    "mensajes": 66,
    "tokens_contexto": 45000,
    "tokens_caracteres": 22500,
@@ -463,7 +474,8 @@
    "prompt_traspaso": "Prepárame un traspaso de «Itinerario y ruta de viaje» en un solo mensaje: objetivo, decisiones, archivos clave, en qué punto quedó y el primer paso.",
    "ultimo_mensaje": "",
    "ultimo_de": "Agente",
-   "subagentes": 0
+   "subagentes": 0,
+   "procesos_fondo": 0
   },
   {
    "id": "demo-013",
@@ -484,8 +496,8 @@
    "motivo_estado": "Sin actividad reciente",
    "archivado": false,
    "cierre": null,
-   "inicio": "2026-11-27T07:58:58-05:00",
-   "ultima_actividad": "2026-11-27T13:58:58-05:00",
+   "inicio": "2026-11-27T11:47:02-05:00",
+   "ultima_actividad": "2026-11-27T17:47:02-05:00",
    "mensajes": 38,
    "tokens_contexto": 30000,
    "tokens_caracteres": 15000,
@@ -494,7 +506,8 @@
    "prompt_traspaso": "Prepárame un traspaso de «Clips cortos para redes» en un solo mensaje: objetivo, decisiones, archivos clave, en qué punto quedó y el primer paso.",
    "ultimo_mensaje": "",
    "ultimo_de": "Agente",
-   "subagentes": 0
+   "subagentes": 0,
+   "procesos_fondo": 0
   },
   {
    "id": "demo-014",
@@ -515,8 +528,8 @@
    "motivo_estado": "Sin actividad reciente",
    "archivado": false,
    "cierre": null,
-   "inicio": "2026-11-26T07:58:58-05:00",
-   "ultima_actividad": "2026-11-26T13:58:58-05:00",
+   "inicio": "2026-11-26T11:47:02-05:00",
+   "ultima_actividad": "2026-11-26T17:47:02-05:00",
    "mensajes": 22,
    "tokens_contexto": 12000,
    "tokens_caracteres": 6000,
@@ -525,7 +538,8 @@
    "prompt_traspaso": "Prepárame un traspaso de «Copias de seguridad nocturnas» en un solo mensaje: objetivo, decisiones, archivos clave, en qué punto quedó y el primer paso.",
    "ultimo_mensaje": "",
    "ultimo_de": "Agente",
-   "subagentes": 0
+   "subagentes": 0,
+   "procesos_fondo": 0
   },
   {
    "id": "demo-015",
@@ -546,8 +560,8 @@
    "motivo_estado": "Sin actividad reciente",
    "archivado": false,
    "cierre": null,
-   "inicio": "2026-11-28T07:58:58-05:00",
-   "ultima_actividad": "2026-11-28T13:58:58-05:00",
+   "inicio": "2026-11-28T11:47:02-05:00",
+   "ultima_actividad": "2026-11-28T17:47:02-05:00",
    "mensajes": 19,
    "tokens_contexto": 15000,
    "tokens_caracteres": 7500,
@@ -556,7 +570,8 @@
    "prompt_traspaso": "Prepárame un traspaso de «Guion del próximo video» en un solo mensaje: objetivo, decisiones, archivos clave, en qué punto quedó y el primer paso.",
    "ultimo_mensaje": "",
    "ultimo_de": "Agente",
-   "subagentes": 0
+   "subagentes": 0,
+   "procesos_fondo": 0
   },
   {
    "id": "demo-016",
@@ -577,8 +592,8 @@
    "motivo_estado": "Sin actividad reciente",
    "archivado": false,
    "cierre": null,
-   "inicio": "2026-11-25T07:58:58-05:00",
-   "ultima_actividad": "2026-11-25T13:58:58-05:00",
+   "inicio": "2026-11-25T11:47:02-05:00",
+   "ultima_actividad": "2026-11-25T17:47:02-05:00",
    "mensajes": 57,
    "tokens_contexto": 39000,
    "tokens_caracteres": 19500,
@@ -587,7 +602,8 @@
    "prompt_traspaso": "Prepárame un traspaso de «Radar de competidores» en un solo mensaje: objetivo, decisiones, archivos clave, en qué punto quedó y el primer paso.",
    "ultimo_mensaje": "",
    "ultimo_de": "Agente",
-   "subagentes": 0
+   "subagentes": 0,
+   "procesos_fondo": 0
   },
   {
    "id": "demo-017",
@@ -607,9 +623,9 @@
    "estado": "Realizado",
    "motivo_estado": "Entregó y no queda nada pendiente",
    "archivado": true,
-   "cierre": "2026-11-20T13:58:58-05:00",
-   "inicio": "2026-11-20T07:58:58-05:00",
-   "ultima_actividad": "2026-11-20T13:58:58-05:00",
+   "cierre": "2026-11-20T17:47:02-05:00",
+   "inicio": "2026-11-20T11:47:02-05:00",
+   "ultima_actividad": "2026-11-20T17:47:02-05:00",
    "mensajes": 90,
    "tokens_contexto": 60000,
    "tokens_caracteres": 30000,
@@ -618,7 +634,8 @@
    "prompt_traspaso": "Prepárame un traspaso de «Guía de marca e ilustraciones» en un solo mensaje: objetivo, decisiones, archivos clave, en qué punto quedó y el primer paso.",
    "ultimo_mensaje": "",
    "ultimo_de": "Agente",
-   "subagentes": 0
+   "subagentes": 0,
+   "procesos_fondo": 0
   },
   {
    "id": "demo-018",
@@ -638,9 +655,9 @@
    "estado": "Realizado",
    "motivo_estado": "Entregó y no queda nada pendiente",
    "archivado": true,
-   "cierre": "2026-11-23T13:58:58-05:00",
-   "inicio": "2026-11-23T07:58:58-05:00",
-   "ultima_actividad": "2026-11-23T13:58:58-05:00",
+   "cierre": "2026-11-23T17:47:02-05:00",
+   "inicio": "2026-11-23T11:47:02-05:00",
+   "ultima_actividad": "2026-11-23T17:47:02-05:00",
    "mensajes": 140,
    "tokens_contexto": 110000,
    "tokens_caracteres": 55000,
@@ -649,7 +666,8 @@
    "prompt_traspaso": "Prepárame un traspaso de «Integración de pagos con la API» en un solo mensaje: objetivo, decisiones, archivos clave, en qué punto quedó y el primer paso.",
    "ultimo_mensaje": "",
    "ultimo_de": "Agente",
-   "subagentes": 0
+   "subagentes": 0,
+   "procesos_fondo": 0
   },
   {
    "id": "demo-019",
@@ -669,9 +687,9 @@
    "estado": "Realizado",
    "motivo_estado": "Entregó y no queda nada pendiente",
    "archivado": true,
-   "cierre": "2026-11-17T13:58:58-05:00",
-   "inicio": "2026-11-17T07:58:58-05:00",
-   "ultima_actividad": "2026-11-17T13:58:58-05:00",
+   "cierre": "2026-11-17T17:47:02-05:00",
+   "inicio": "2026-11-17T11:47:02-05:00",
+   "ultima_actividad": "2026-11-17T17:47:02-05:00",
    "mensajes": 33,
    "tokens_contexto": 20000,
    "tokens_caracteres": 10000,
@@ -680,7 +698,8 @@
    "prompt_traspaso": "Prepárame un traspaso de «Música del tráiler» en un solo mensaje: objetivo, decisiones, archivos clave, en qué punto quedó y el primer paso.",
    "ultimo_mensaje": "",
    "ultimo_de": "Agente",
-   "subagentes": 0
+   "subagentes": 0,
+   "procesos_fondo": 0
   },
   {
    "id": "demo-020",
@@ -700,9 +719,9 @@
    "estado": "Realizado",
    "motivo_estado": "Entregó y no queda nada pendiente",
    "archivado": true,
-   "cierre": "2026-11-12T13:58:58-05:00",
-   "inicio": "2026-11-12T07:58:58-05:00",
-   "ultima_actividad": "2026-11-12T13:58:58-05:00",
+   "cierre": "2026-11-12T17:47:02-05:00",
+   "inicio": "2026-11-12T11:47:02-05:00",
+   "ultima_actividad": "2026-11-12T17:47:02-05:00",
    "mensajes": 48,
    "tokens_contexto": 35000,
    "tokens_caracteres": 17500,
@@ -711,7 +730,8 @@
    "prompt_traspaso": "Prepárame un traspaso de «Estrategia de precios» en un solo mensaje: objetivo, decisiones, archivos clave, en qué punto quedó y el primer paso.",
    "ultimo_mensaje": "",
    "ultimo_de": "Agente",
-   "subagentes": 0
+   "subagentes": 0,
+   "procesos_fondo": 0
   },
   {
    "id": "demo-021",
@@ -731,9 +751,9 @@
    "estado": "Pendiente decisión",
    "motivo_estado": "Espera tu respuesta",
    "archivado": true,
-   "cierre": "2026-11-21T13:58:58-05:00",
-   "inicio": "2026-11-21T07:58:58-05:00",
-   "ultima_actividad": "2026-11-21T13:58:58-05:00",
+   "cierre": "2026-11-21T17:47:02-05:00",
+   "inicio": "2026-11-21T11:47:02-05:00",
+   "ultima_actividad": "2026-11-21T17:47:02-05:00",
    "mensajes": 75,
    "tokens_contexto": 70000,
    "tokens_caracteres": 35000,
@@ -742,7 +762,8 @@
    "prompt_traspaso": "Prepárame un traspaso de «Nivel nuevo del juego» en un solo mensaje: objetivo, decisiones, archivos clave, en qué punto quedó y el primer paso.",
    "ultimo_mensaje": "",
    "ultimo_de": "Agente",
-   "subagentes": 0
+   "subagentes": 0,
+   "procesos_fondo": 0
   },
   {
    "id": "demo-022",
@@ -762,9 +783,9 @@
    "estado": "Realizado",
    "motivo_estado": "Entregó y no queda nada pendiente",
    "archivado": true,
-   "cierre": "2026-11-07T13:58:58-05:00",
-   "inicio": "2026-11-07T07:58:58-05:00",
-   "ultima_actividad": "2026-11-07T13:58:58-05:00",
+   "cierre": "2026-11-07T17:47:02-05:00",
+   "inicio": "2026-11-07T11:47:02-05:00",
+   "ultima_actividad": "2026-11-07T17:47:02-05:00",
    "mensajes": 26,
    "tokens_contexto": 16000,
    "tokens_caracteres": 8000,
@@ -773,7 +794,8 @@
    "prompt_traspaso": "Prepárame un traspaso de «Tareas cron del servidor» en un solo mensaje: objetivo, decisiones, archivos clave, en qué punto quedó y el primer paso.",
    "ultimo_mensaje": "",
    "ultimo_de": "Agente",
-   "subagentes": 0
+   "subagentes": 0,
+   "procesos_fondo": 0
   }
  ],
  "segundos": 0.0

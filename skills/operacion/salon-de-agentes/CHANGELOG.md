@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.0 — 2026-12-02
+- Trabajo en segundo plano: si el agente ya respondió pero dejó procesos de fondo vivos o subagentes en
+  marcha, el chat sale «En proceso» con el motivo «Trabajando en segundo plano: …» (antes salía Realizado).
+- Campo nuevo `procesos_fondo`. Los aprendices se dibujan **solo** con `subagentes` reales; un proceso de
+  fondo hace trabajar al puesto sin aprendices.
+- Regla documentada en SKILL.md y 4 pruebas nuevas en `autoprueba.py`.
+
 ## 1.1.0 — 2026-12-02
 - README rehecho para celular: una imagen por fila en vez de una tabla de tres columnas ilegible.
 - GIF animados en `docs/`: el salón vivo y caído, y una tira por cada una de las 10 estaciones con sus

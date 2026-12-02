@@ -1,31 +1,281 @@
 {
- "cuota": {"estimado": true, "activa": true, "pct": 38.5, "minutos_restantes": 182, "costo_usd": 4.1, "tope_usd": 10.6,
-           "base_pct": "relativo a tu ventana más intensa de los últimos 30 días",
-           "reparto": [{"chat": "Forja de la API", "costo_usd": 2.3, "pct": 56.1},
-                       {"chat": "Saga del Lanzamiento", "costo_usd": 1.2, "pct": 29.3},
-                       {"chat": "Atlas de Datos", "costo_usd": 0.6, "pct": 14.6}]},
- "sesiones": [
-  {"id": "demo-001", "nombre": "Forja de la API", "titulo": "Endpoints REST y pruebas del backend", "ultima_actividad": "-3m", "estado": "en_proceso", "archivado": false, "subagentes": 2, "mensajes": 214, "tokens_contexto": 98000, "ultimo_mensaje": "Pasan 41 de 42 pruebas; arreglo la última y te aviso."},
-  {"id": "demo-002", "nombre": "Saga del Lanzamiento", "titulo": "Video de lanzamiento de 60 s", "ultima_actividad": "-12m", "estado": "en_proceso", "archivado": false, "subagentes": 1, "mensajes": 133, "tokens_contexto": 131000, "ultimo_mensaje": "Render de la escena 3 en curso."},
-  {"id": "demo-003", "nombre": "Atlas de Datos", "titulo": "Análisis de mercado trimestral", "ultima_actividad": "-40m", "estado": "pendiente", "archivado": false, "subagentes": 0, "mensajes": 88, "tokens_contexto": 64000, "ultimo_mensaje": "¿Uso la fuente A o la B para el gráfico de precios?"},
-  {"id": "demo-004", "nombre": "Runas del Blog", "titulo": "Artículo semanal del blog", "ultima_actividad": "-2h", "estado": "realizado", "archivado": false, "subagentes": 0, "mensajes": 47, "tokens_contexto": 31000, "ultimo_mensaje": "Publicado y enlazado en el boletín."},
-  {"id": "demo-005", "nombre": "Escudo de Seguridad", "titulo": "Revisión de seguridad del servidor", "ultima_actividad": "-25m", "estado": "error", "archivado": false, "subagentes": 0, "mensajes": 61, "tokens_contexto": 158000, "ultimo_mensaje": "El escaneo falló: tiempo de espera agotado."},
-  {"id": "demo-006", "nombre": "Taller de Diseño", "titulo": "Logo y paleta de la marca", "ultima_actividad": "-1h", "estado": "pendiente", "archivado": false, "subagentes": 0, "mensajes": 52, "tokens_contexto": 40000, "ultimo_mensaje": "Te dejo tres propuestas de logo, elige una."},
-  {"id": "demo-007", "nombre": "Mapa de Rutas", "titulo": "Plan estratégico del trimestre", "ultima_actividad": "-5h", "estado": "realizado", "archivado": false, "subagentes": 0, "mensajes": 70, "tokens_contexto": 52000, "ultimo_mensaje": "Plan entregado con hitos y responsables."},
-  {"id": "demo-008", "nombre": "Canto del Newsletter", "titulo": "Newsletter del lunes", "ultima_actividad": "-8h", "estado": "realizado", "archivado": false, "subagentes": 0, "mensajes": 29, "tokens_contexto": 22000},
-  {"id": "demo-009", "nombre": "Tablero de Runas", "titulo": "Juego de tablero en el navegador", "ultima_actividad": "-50m", "estado": "en_proceso", "archivado": false, "subagentes": 3, "mensajes": 180, "tokens_contexto": 121000},
-  {"id": "demo-010", "nombre": "Arca del Tesoro", "titulo": "Presupuesto y gastos del mes", "ultima_actividad": "-3h", "estado": "pendiente", "archivado": false, "subagentes": 0, "mensajes": 34, "tokens_contexto": 18000},
-  {"id": "demo-011", "nombre": "Eco del Podcast", "titulo": "Edición de audio del episodio", "ultima_actividad": "-6h", "estado": "realizado", "archivado": false, "subagentes": 0, "mensajes": 41, "tokens_contexto": 27000},
-  {"id": "demo-012", "nombre": "Bitácora de Viaje", "titulo": "Itinerario y ruta de viaje", "ultima_actividad": "-4d", "estado": "realizado", "archivado": false, "subagentes": 0, "mensajes": 66, "tokens_contexto": 45000},
-  {"id": "demo-013", "nombre": "Crónica del Clip", "titulo": "Clips cortos para redes", "ultima_actividad": "-5d", "estado": "realizado", "archivado": false, "subagentes": 0, "mensajes": 38, "tokens_contexto": 30000},
-  {"id": "demo-014", "nombre": "Faro del Servidor", "titulo": "Copias de seguridad nocturnas", "ultima_actividad": "-6d", "estado": "realizado", "archivado": false, "subagentes": 0, "mensajes": 22, "tokens_contexto": 12000},
-  {"id": "demo-015", "nombre": "Pergamino de Guiones", "titulo": "Guion del próximo video", "ultima_actividad": "-4d", "estado": "pendiente", "archivado": false, "subagentes": 0, "mensajes": 19, "tokens_contexto": 15000},
-  {"id": "demo-016", "nombre": "Brújula de Mercado", "titulo": "Radar de competidores", "ultima_actividad": "-7d", "estado": "realizado", "archivado": false, "subagentes": 0, "mensajes": 57, "tokens_contexto": 39000},
-  {"id": "demo-017", "nombre": "Sello de Marca", "titulo": "Guía de marca e ilustraciones", "ultima_actividad": "-12d", "estado": "realizado", "archivado": true, "subagentes": 0, "mensajes": 90, "tokens_contexto": 60000},
-  {"id": "demo-018", "nombre": "Puente de Pagos", "titulo": "Integración de pagos con la API", "ultima_actividad": "-9d", "estado": "realizado", "archivado": true, "subagentes": 0, "mensajes": 140, "tokens_contexto": 110000},
-  {"id": "demo-019", "nombre": "Himno del Estreno", "titulo": "Música del tráiler", "ultima_actividad": "-15d", "estado": "realizado", "archivado": true, "subagentes": 0, "mensajes": 33, "tokens_contexto": 20000},
-  {"id": "demo-020", "nombre": "Consejo de Precios", "titulo": "Estrategia de precios", "ultima_actividad": "-20d", "estado": "realizado", "archivado": true, "subagentes": 0, "mensajes": 48, "tokens_contexto": 35000},
-  {"id": "demo-021", "nombre": "Nivel de la Cripta", "titulo": "Nivel nuevo del juego", "ultima_actividad": "-11d", "estado": "pendiente", "archivado": true, "subagentes": 0, "mensajes": 75, "tokens_contexto": 70000},
-  {"id": "demo-022", "nombre": "Red de Alertas", "titulo": "Tareas cron del servidor", "ultima_actividad": "-25d", "estado": "realizado", "archivado": true, "subagentes": 0, "mensajes": 26, "tokens_contexto": 16000}
- ]
+  "cuota": {
+    "estimado": true,
+    "activa": true,
+    "pct": 38.5,
+    "minutos_restantes": 182,
+    "costo_usd": 4.1,
+    "tope_usd": 10.6,
+    "base_pct": "relativo a tu ventana más intensa de los últimos 30 días",
+    "reparto": [
+      {
+        "chat": "Forja de la API",
+        "costo_usd": 2.3,
+        "pct": 56.1
+      },
+      {
+        "chat": "Saga del Lanzamiento",
+        "costo_usd": 1.2,
+        "pct": 29.3
+      },
+      {
+        "chat": "Atlas de Datos",
+        "costo_usd": 0.6,
+        "pct": 14.6
+      }
+    ]
+  },
+  "sesiones": [
+    {
+      "id": "demo-001",
+      "nombre": "Forja de la API",
+      "titulo": "Endpoints REST y pruebas del backend",
+      "ultima_actividad": "-3m",
+      "estado": "en_proceso",
+      "archivado": false,
+      "subagentes": 2,
+      "mensajes": 214,
+      "tokens_contexto": 98000,
+      "ultimo_mensaje": "Pasan 41 de 42 pruebas; arreglo la última y te aviso."
+    },
+    {
+      "id": "demo-002",
+      "nombre": "Saga del Lanzamiento",
+      "titulo": "Video de lanzamiento de 60 s",
+      "ultima_actividad": "-12m",
+      "estado": "en_proceso",
+      "archivado": false,
+      "subagentes": 1,
+      "mensajes": 133,
+      "tokens_contexto": 131000,
+      "ultimo_mensaje": "Render de la escena 3 en curso."
+    },
+    {
+      "id": "demo-003",
+      "nombre": "Atlas de Datos",
+      "titulo": "Análisis de mercado trimestral",
+      "ultima_actividad": "-40m",
+      "estado": "pendiente",
+      "archivado": false,
+      "subagentes": 0,
+      "mensajes": 88,
+      "tokens_contexto": 64000,
+      "ultimo_mensaje": "¿Uso la fuente A o la B para el gráfico de precios?"
+    },
+    {
+      "id": "demo-004",
+      "nombre": "Runas del Blog",
+      "titulo": "Artículo semanal del blog",
+      "ultima_actividad": "-2h",
+      "estado": "realizado",
+      "archivado": false,
+      "subagentes": 0,
+      "mensajes": 47,
+      "tokens_contexto": 31000,
+      "ultimo_mensaje": "Publicado y enlazado en el boletín."
+    },
+    {
+      "id": "demo-005",
+      "nombre": "Escudo de Seguridad",
+      "titulo": "Revisión de seguridad del servidor",
+      "ultima_actividad": "-25m",
+      "estado": "error",
+      "archivado": false,
+      "subagentes": 0,
+      "mensajes": 61,
+      "tokens_contexto": 158000,
+      "ultimo_mensaje": "El escaneo falló: tiempo de espera agotado."
+    },
+    {
+      "id": "demo-006",
+      "nombre": "Taller de Diseño",
+      "titulo": "Logo y paleta de la marca",
+      "ultima_actividad": "-1h",
+      "estado": "pendiente",
+      "archivado": false,
+      "subagentes": 0,
+      "mensajes": 52,
+      "tokens_contexto": 40000,
+      "ultimo_mensaje": "Te dejo tres propuestas de logo, elige una."
+    },
+    {
+      "id": "demo-007",
+      "nombre": "Mapa de Rutas",
+      "titulo": "Plan estratégico del trimestre",
+      "ultima_actividad": "-5h",
+      "estado": "realizado",
+      "archivado": false,
+      "subagentes": 0,
+      "mensajes": 70,
+      "tokens_contexto": 52000,
+      "ultimo_mensaje": "Plan entregado con hitos y responsables."
+    },
+    {
+      "id": "demo-008",
+      "nombre": "Canto del Newsletter",
+      "titulo": "Newsletter del lunes",
+      "ultima_actividad": "-8h",
+      "estado": "realizado",
+      "archivado": false,
+      "subagentes": 0,
+      "mensajes": 29,
+      "tokens_contexto": 22000
+    },
+    {
+      "id": "demo-009",
+      "nombre": "Tablero de Runas",
+      "titulo": "Juego de tablero en el navegador",
+      "ultima_actividad": "-50m",
+      "estado": "en_proceso",
+      "archivado": false,
+      "subagentes": 3,
+      "mensajes": 180,
+      "tokens_contexto": 121000
+    },
+    {
+      "id": "demo-010",
+      "nombre": "Arca del Tesoro",
+      "titulo": "Presupuesto y gastos del mes",
+      "ultima_actividad": "-3h",
+      "estado": "pendiente",
+      "archivado": false,
+      "subagentes": 0,
+      "mensajes": 34,
+      "tokens_contexto": 18000
+    },
+    {
+      "id": "demo-011",
+      "nombre": "Eco del Podcast",
+      "titulo": "Edición de audio del episodio",
+      "ultima_actividad": "-6h",
+      "estado": "realizado",
+      "archivado": false,
+      "subagentes": 0,
+      "mensajes": 41,
+      "tokens_contexto": 27000,
+      "procesos_fondo": 1,
+      "ultimo_mensaje": "La voz del episodio ya se está generando."
+    },
+    {
+      "id": "demo-012",
+      "nombre": "Bitácora de Viaje",
+      "titulo": "Itinerario y ruta de viaje",
+      "ultima_actividad": "-4d",
+      "estado": "realizado",
+      "archivado": false,
+      "subagentes": 0,
+      "mensajes": 66,
+      "tokens_contexto": 45000
+    },
+    {
+      "id": "demo-013",
+      "nombre": "Crónica del Clip",
+      "titulo": "Clips cortos para redes",
+      "ultima_actividad": "-5d",
+      "estado": "realizado",
+      "archivado": false,
+      "subagentes": 0,
+      "mensajes": 38,
+      "tokens_contexto": 30000
+    },
+    {
+      "id": "demo-014",
+      "nombre": "Faro del Servidor",
+      "titulo": "Copias de seguridad nocturnas",
+      "ultima_actividad": "-6d",
+      "estado": "realizado",
+      "archivado": false,
+      "subagentes": 0,
+      "mensajes": 22,
+      "tokens_contexto": 12000
+    },
+    {
+      "id": "demo-015",
+      "nombre": "Pergamino de Guiones",
+      "titulo": "Guion del próximo video",
+      "ultima_actividad": "-4d",
+      "estado": "pendiente",
+      "archivado": false,
+      "subagentes": 0,
+      "mensajes": 19,
+      "tokens_contexto": 15000
+    },
+    {
+      "id": "demo-016",
+      "nombre": "Brújula de Mercado",
+      "titulo": "Radar de competidores",
+      "ultima_actividad": "-7d",
+      "estado": "realizado",
+      "archivado": false,
+      "subagentes": 0,
+      "mensajes": 57,
+      "tokens_contexto": 39000
+    },
+    {
+      "id": "demo-017",
+      "nombre": "Sello de Marca",
+      "titulo": "Guía de marca e ilustraciones",
+      "ultima_actividad": "-12d",
+      "estado": "realizado",
+      "archivado": true,
+      "subagentes": 0,
+      "mensajes": 90,
+      "tokens_contexto": 60000
+    },
+    {
+      "id": "demo-018",
+      "nombre": "Puente de Pagos",
+      "titulo": "Integración de pagos con la API",
+      "ultima_actividad": "-9d",
+      "estado": "realizado",
+      "archivado": true,
+      "subagentes": 0,
+      "mensajes": 140,
+      "tokens_contexto": 110000
+    },
+    {
+      "id": "demo-019",
+      "nombre": "Himno del Estreno",
+      "titulo": "Música del tráiler",
+      "ultima_actividad": "-15d",
+      "estado": "realizado",
+      "archivado": true,
+      "subagentes": 0,
+      "mensajes": 33,
+      "tokens_contexto": 20000
+    },
+    {
+      "id": "demo-020",
+      "nombre": "Consejo de Precios",
+      "titulo": "Estrategia de precios",
+      "ultima_actividad": "-20d",
+      "estado": "realizado",
+      "archivado": true,
+      "subagentes": 0,
+      "mensajes": 48,
+      "tokens_contexto": 35000
+    },
+    {
+      "id": "demo-021",
+      "nombre": "Nivel de la Cripta",
+      "titulo": "Nivel nuevo del juego",
+      "ultima_actividad": "-11d",
+      "estado": "pendiente",
+      "archivado": true,
+      "subagentes": 0,
+      "mensajes": 75,
+      "tokens_contexto": 70000
+    },
+    {
+      "id": "demo-022",
+      "nombre": "Red de Alertas",
+      "titulo": "Tareas cron del servidor",
+      "ultima_actividad": "-25d",
+      "estado": "realizado",
+      "archivado": true,
+      "subagentes": 0,
+      "mensajes": 26,
+      "tokens_contexto": 16000
+    }
+  ]
 }
