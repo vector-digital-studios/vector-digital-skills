@@ -7,6 +7,32 @@ segundos, desde el celular, qué está trabajando, qué te espera, qué terminó
 
 <p align="center"><img src="docs/salon-vivo.gif" width="400" alt="El salón animado: Yggdrasil de lava detrás de los dos tronos, reloj de arena con la cuota y los primeros puestos con su estado"></p>
 
+## Videos
+
+**Recorrido por el salón animado**
+
+<video src="https://raw.githubusercontent.com/vector-digital-studios/vector-digital-skills/main/skills/operacion/salon-de-agentes/docs/videos/salon-recorrido.mp4" width="360" autoplay loop muted playsinline controls></video>
+
+▶️ [Ver video: Recorrido por el salón animado](docs/videos/salon-recorrido.mp4)
+
+**Los 10 oficios trabajando a la vez**
+
+<video src="https://raw.githubusercontent.com/vector-digital-studios/vector-digital-skills/main/skills/operacion/salon-de-agentes/docs/videos/oficios-trabajando.mp4" width="100%" autoplay loop muted playsinline controls></video>
+
+▶️ [Ver video: Los 10 oficios trabajando a la vez](docs/videos/oficios-trabajando.mp4)
+
+**Los 10 oficios cambiando de estado: pendiente, realizado, error, dormido**
+
+<video src="https://raw.githubusercontent.com/vector-digital-studios/vector-digital-skills/main/skills/operacion/salon-de-agentes/docs/videos/estados.mp4" width="100%" autoplay loop muted playsinline controls></video>
+
+▶️ [Ver video: Los 10 oficios cambiando de estado: pendiente, realizado, error, dormido](docs/videos/estados.mp4)
+
+**Yggdrasil: sistema encendido y sistema caído**
+
+<video src="https://raw.githubusercontent.com/vector-digital-studios/vector-digital-skills/main/skills/operacion/salon-de-agentes/docs/videos/arbol-vivo-y-caido.mp4" width="360" autoplay loop muted playsinline controls></video>
+
+▶️ [Ver video: Yggdrasil: sistema encendido y sistema caído](docs/videos/arbol-vivo-y-caido.mp4)
+
 ## El problema
 Con varios chats abiertos con un agente (uno por proyecto, más los que lanzan subagentes) pierdes la
 cuenta de cuál terminó, cuál se quedó esperando una decisión tuya y cuál falló hace una hora. Abrirlos
@@ -133,7 +159,7 @@ scripts/manifiesto.py    regenera assets/workshop/manifest.json
 scripts/medir_salon.mjs  prueba en Chrome headless + capturas
 scripts/galeria_gifs.py  genera docs/anim/*.gif (las 10 tiras de estados)
 scripts/autoprueba.py    pruebas sin red
-docs/                    capturas y GIF animados
+docs/                    capturas, GIF animados y videos (docs/videos/)
 ```
 
 ## Pruebas
@@ -169,6 +195,7 @@ working, what is waiting for you, what is done, what failed and what is asleep.
   they read at 300 px; the hall is ONE generated image with one camera, not a collage; name plates are
   crisp HTML text in a pixel font at its design size; measure 0 collisions at 360/390/1080 px; sleepers get
   their own sleeping sprite; mobile-first.
+- Videos in `docs/videos/`: hall walkthrough, all 10 trades working, state changes, and the gateway tree alive/frozen.
 - Animated previews of all 10 stations in their 5 states: `docs/anim/*.gif` (regenerate with `scripts/galeria_gifs.py`).
 - `scripts/medir_salon.mjs` verifies the real render in headless Chrome and takes the screenshots above;
   `scripts/autoprueba.py` runs offline.
