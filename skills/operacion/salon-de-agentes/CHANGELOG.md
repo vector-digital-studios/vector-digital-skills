@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0 — 2026-12-02
+- README rehecho para celular: una imagen por fila en vez de una tabla de tres columnas ilegible.
+- GIF animados en `docs/`: el salón vivo y caído, y una tira por cada una de las 10 estaciones con sus
+  5 estados (en proceso, pendiente, realizado, error, dormido).
+- `scripts/galeria_gifs.py` para regenerar esas tiras desde los assets de la demo.
+- La zona horaria es la del navegador.
+
 ## 1.0.0 — 2026-12-02
 Primera versión pública.
 - Panel «Gran Salón»: un puesto pixel-art por chat vivo en 10 oficios, 5 estados con color fijo y

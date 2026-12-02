@@ -3,9 +3,9 @@
 **Cada chat de tu agente de IA es un puesto de trabajo en un gran salón vikingo pixel-art. Ves en dos
 segundos, desde el celular, qué está trabajando, qué te espera, qué terminó, qué falló y qué duerme.**
 
-![Licencia MIT](https://img.shields.io/badge/licencia-MIT-FF6A00) ![Versión 1.0.0](https://img.shields.io/badge/versi%C3%B3n-1.0.0-111214) ![Probado en producción](https://img.shields.io/badge/probado-en%20producci%C3%B3n-3ecf8e) ![Sin dependencias](https://img.shields.io/badge/JS-sin%20dependencias-111214)
+![Licencia MIT](https://img.shields.io/badge/licencia-MIT-FF6A00) ![Versión 1.1.0](https://img.shields.io/badge/versi%C3%B3n-1.1.0-111214) ![Probado en producción](https://img.shields.io/badge/probado-en%20producci%C3%B3n-3ecf8e) ![Sin dependencias](https://img.shields.io/badge/JS-sin%20dependencias-111214)
 
-<p align="center"><img src="docs/primera-pantalla.png" width="300" alt="Primera pantalla: cuota de 5 h, Yggdrasil vivo y los dos tronos del estrado"></p>
+<p align="center"><img src="docs/salon-vivo.gif" width="400" alt="El salón animado: Yggdrasil de lava detrás de los dos tronos, reloj de arena con la cuota y los primeros puestos con su estado"></p>
 
 ## El problema
 Con varios chats abiertos con un agente (uno por proyecto, más los que lanzan subagentes) pierdes la
@@ -26,11 +26,63 @@ uno por uno no escala, y una tabla de texto no se mira.
 - HTML + CSS + JS sin dependencias. Lee un único `workshop.json` que puede escribir **cualquier** agente.
 
 ## Demo
-Capturas reales de `demo/` a 390 px (2x) con datos inventados, tomadas por `scripts/medir_salon.mjs`.
+Grabaciones y capturas reales de `demo/` con datos inventados.
 
-| Salón completo | Gateway caído | Vista lista |
-|---|---|---|
-| <img src="docs/salon-completo.png" width="240" alt="Salón completo con 11 puestos, bancos de dormir y muro de trofeos"> | <img src="docs/gateway-caido.png" width="240" alt="Yggdrasil helado: el gateway está caído"> | <img src="docs/vista-lista.png" width="240" alt="Vista lista con tarjetas animadas por oficio"> |
+### El sistema vivo y caído
+El Yggdrasil indica si el gateway del agente responde: lava que respira cuando está vivo, hielo que destella cuando cae.
+
+<p align="center"><img src="docs/salon-vivo.gif" width="320" alt="Gateway vivo: árbol de lava"> <img src="docs/salon-caido.gif" width="320" alt="Gateway caído: árbol helado"></p>
+
+### Las 10 estaciones en sus 5 estados
+Cada tira muestra la estación trabajando (**en proceso**, su animación base) y después **pendiente**, **realizado**, **error** y **dormido**. El color de cada estado es el mismo en todas las estaciones.
+
+**Herrería · código**
+
+<img src="docs/anim/herreria.gif" width="100%" alt="Herrería · código: animaciones de en proceso, pendiente, realizado, error y dormido">
+
+**Telar · video**
+
+<img src="docs/anim/telar.gif" width="100%" alt="Telar · video: animaciones de en proceso, pendiente, realizado, error y dormido">
+
+**Atalaya · investigación**
+
+<img src="docs/anim/atalaya.gif" width="100%" alt="Atalaya · investigación: animaciones de en proceso, pendiente, realizado, error y dormido">
+
+**Pintor de escudos · diseño**
+
+<img src="docs/anim/pintor.gif" width="100%" alt="Pintor de escudos · diseño: animaciones de en proceso, pendiente, realizado, error y dormido">
+
+**Mesa del escaldo · textos**
+
+<img src="docs/anim/escaldo.gif" width="100%" alt="Mesa del escaldo · textos: animaciones de en proceso, pendiente, realizado, error y dormido">
+
+**Hnefatafl · juegos**
+
+<img src="docs/anim/hnefatafl.gif" width="100%" alt="Hnefatafl · juegos: animaciones de en proceso, pendiente, realizado, error y dormido">
+
+**Cámara del tesoro · finanzas**
+
+<img src="docs/anim/tesoro.gif" width="100%" alt="Cámara del tesoro · finanzas: animaciones de en proceso, pendiente, realizado, error y dormido">
+
+**Mesa del consejo · estrategia**
+
+<img src="docs/anim/consejo.gif" width="100%" alt="Mesa del consejo · estrategia: animaciones de en proceso, pendiente, realizado, error y dormido">
+
+**Cuerno y tambor · voz y música**
+
+<img src="docs/anim/cuerno.gif" width="100%" alt="Cuerno y tambor · voz y música: animaciones de en proceso, pendiente, realizado, error y dormido">
+
+**Astillero del drakkar · sistema**
+
+<img src="docs/anim/astillero.gif" width="100%" alt="Astillero del drakkar · sistema: animaciones de en proceso, pendiente, realizado, error y dormido">
+
+### Salón completo
+De arriba abajo: estrado, puestos, mesas, bancos de dormir y muro de trofeos (390 px).
+
+<p align="center"><img src="docs/salon-completo.png" width="390" alt="Salón completo con 11 puestos, bancos de dormir y muro de trofeos"></p>
+
+### Vista lista
+<p align="center"><img src="docs/vista-lista.png" width="390" alt="Vista lista con tarjetas animadas por oficio"></p>
 
 Pruébala tú:
 ```bash
@@ -79,8 +131,9 @@ scripts/anim_estados.py  anima los estados fijos de cada puesto
 scripts/arbol_anim.py    anima el Yggdrasil vivo / helado
 scripts/manifiesto.py    regenera assets/workshop/manifest.json
 scripts/medir_salon.mjs  prueba en Chrome headless + capturas
+scripts/galeria_gifs.py  genera docs/anim/*.gif (las 10 tiras de estados)
 scripts/autoprueba.py    pruebas sin red
-docs/                    capturas
+docs/                    capturas y GIF animados
 ```
 
 ## Pruebas
@@ -116,6 +169,7 @@ working, what is waiting for you, what is done, what failed and what is asleep.
   they read at 300 px; the hall is ONE generated image with one camera, not a collage; name plates are
   crisp HTML text in a pixel font at its design size; measure 0 collisions at 360/390/1080 px; sleepers get
   their own sleeping sprite; mobile-first.
+- Animated previews of all 10 stations in their 5 states: `docs/anim/*.gif` (regenerate with `scripts/galeria_gifs.py`).
 - `scripts/medir_salon.mjs` verifies the real render in headless Chrome and takes the screenshots above;
   `scripts/autoprueba.py` runs offline.
 

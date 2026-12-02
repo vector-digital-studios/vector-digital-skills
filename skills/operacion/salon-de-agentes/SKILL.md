@@ -1,7 +1,7 @@
 ---
 name: salon-de-agentes
 description: "Usar para ver el estado de los chats de un agente como salón pixel-art"
-version: 1.0.0
+version: 1.1.0
 author: Vector Digital
 license: MIT
 metadata:
