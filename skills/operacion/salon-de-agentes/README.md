@@ -8,30 +8,31 @@ segundos, desde el celular, qué está trabajando, qué te espera, qué terminó
 <p align="center"><img src="docs/salon-vivo.gif" width="400" alt="El salón animado: Yggdrasil de lava detrás de los dos tronos, reloj de arena con la cuota y los primeros puestos con su estado"></p>
 
 ## Videos
+Las animaciones se reproducen solas; toca cualquiera para abrir el MP4 en alta calidad.
 
 **Recorrido por el salón animado**
 
-<video src="https://raw.githubusercontent.com/vector-digital-studios/vector-digital-skills/main/skills/operacion/salon-de-agentes/docs/videos/salon-recorrido.mp4" width="360" autoplay loop muted playsinline controls></video>
+<a href="docs/videos/salon-recorrido.mp4"><img src="docs/videos/salon-recorrido.gif" width="300" alt="Recorrido por el salón animado"></a>
 
-▶️ [Ver video: Recorrido por el salón animado](docs/videos/salon-recorrido.mp4)
+▶️ [Video MP4 en alta calidad](docs/videos/salon-recorrido.mp4)
 
 **Los 10 oficios trabajando a la vez**
 
-<video src="https://raw.githubusercontent.com/vector-digital-studios/vector-digital-skills/main/skills/operacion/salon-de-agentes/docs/videos/oficios-trabajando.mp4" width="100%" autoplay loop muted playsinline controls></video>
+<a href="docs/videos/oficios-trabajando.mp4"><img src="docs/videos/oficios-trabajando.gif" width="100%" alt="Los 10 oficios trabajando a la vez"></a>
 
-▶️ [Ver video: Los 10 oficios trabajando a la vez](docs/videos/oficios-trabajando.mp4)
+▶️ [Video MP4 en alta calidad](docs/videos/oficios-trabajando.mp4)
 
 **Los 10 oficios cambiando de estado: pendiente, realizado, error, dormido**
 
-<video src="https://raw.githubusercontent.com/vector-digital-studios/vector-digital-skills/main/skills/operacion/salon-de-agentes/docs/videos/estados.mp4" width="100%" autoplay loop muted playsinline controls></video>
+<a href="docs/videos/estados.mp4"><img src="docs/videos/estados.gif" width="100%" alt="Los 10 oficios cambiando de estado: pendiente, realizado, error, dormido"></a>
 
-▶️ [Ver video: Los 10 oficios cambiando de estado: pendiente, realizado, error, dormido](docs/videos/estados.mp4)
+▶️ [Video MP4 en alta calidad](docs/videos/estados.mp4)
 
 **Yggdrasil: sistema encendido y sistema caído**
 
-<video src="https://raw.githubusercontent.com/vector-digital-studios/vector-digital-skills/main/skills/operacion/salon-de-agentes/docs/videos/arbol-vivo-y-caido.mp4" width="360" autoplay loop muted playsinline controls></video>
+<a href="docs/videos/arbol-vivo-y-caido.mp4"><img src="docs/videos/arbol-vivo-y-caido.gif" width="360" alt="Yggdrasil: sistema encendido y sistema caído"></a>
 
-▶️ [Ver video: Yggdrasil: sistema encendido y sistema caído](docs/videos/arbol-vivo-y-caido.mp4)
+▶️ [Video MP4 en alta calidad](docs/videos/arbol-vivo-y-caido.mp4)
 
 ## El problema
 Con varios chats abiertos con un agente (uno por proyecto, más los que lanzan subagentes) pierdes la
