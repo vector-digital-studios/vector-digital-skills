@@ -1,7 +1,7 @@
 ---
 name: salon-de-agentes
 description: "Usar para ver el estado de los chats de un agente como salón pixel-art"
-version: 1.2.0
+version: 1.3.0
 author: Vector Digital
 license: MIT
 metadata:
@@ -101,6 +101,13 @@ Un chat cuyo agente ya respondió **no está terminado** si dejó trabajo corrie
 Si cualquiera es > 0 y el estado sería Realizado o Dormido, pasa a **En proceso** con motivo «Trabajando en
 segundo plano: …». Los **aprendices se dibujan solo con `subagentes`**: un proceso de fondo hace trabajar al
 puesto, pero no es un ayudante. Cuando todo termina, el chat vuelve solo a su estado normal.
+
+**El trabajo despegado también cuenta (1.3.0).** Un render lanzado con wscript/nohup, un cron sin agente o un
+Claude Code/Codex headless no aparecen en el registro de procesos del agente: el chat salía «Realizado» con el
+render a medias. Todo hijo hereda el entorno de quien lo lanzó, así que `scripts/trabajo_fondo.py` escanea los
+procesos vivos y agrupa por la variable del chat (Hermes: `HERMES_SESSION_CHAT_ID`). Ignora servidores de larga
+vida, cuenta tareas por mensaje de origen (no procesos sueltos) y cuenta cada agente headless como subagente.
+Suma su resultado a `procesos_fondo`/`subagentes` antes de llamar a `generar_datos.py`.
 
 ## Reglas de diseño (aprendidas a golpes)
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.0 — 2026-12-03
+- Trabajo DESPEGADO: `scripts/trabajo_fondo.py` cuenta los procesos vivos por la variable de entorno del chat
+  (renders con wscript/nohup, crons sin agente, Claude Code/Codex headless). Antes esos chats salían «Realizado».
+- Agrupa por tarea (mensaje de origen) y cuenta los agentes headless como subagentes (aprendices).
+- Prueba nueva en `autoprueba.py`: trabajo despegado vivo cuenta, servidor no, terminado no.
+
 ## 1.2.0 — 2026-12-02
 - Trabajo en segundo plano: si el agente ya respondió pero dejó procesos de fondo vivos o subagentes en
   marcha, el chat sale «En proceso» con el motivo «Trabajando en segundo plano: …» (antes salía Realizado).

@@ -47,6 +47,23 @@ check(_c["p"]["estado"] == "En proceso" and _c["p"]["subagentes"] == 0, "proceso
 check(_c["s"]["estado"] == "En proceso" and _c["s"]["subagentes"] == 2, "subagentes reales: trabajando con aprendices")
 check(_c["z"]["estado"] == "En proceso", "trabajo de fondo vence a Dormido")
 check(_c["a"]["estado"] == "Realizado" and _c["a"]["procesos_fondo"] == 0, "archivado ignora trabajo de fondo")
+# trabajo despegado por entorno (necesita psutil; si no está, se omite y se dice)
+try:
+    import psutil, subprocess as _sp, time as _t
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import trabajo_fondo as _tf
+    _e = dict(os.environ, SALON_PRUEBA_CHAT="chat-prueba")
+    _vivo = _sp.Popen([sys.executable, "-c", "import time; time.sleep(30)"], env=_e)
+    _srv = _sp.Popen([sys.executable, "-m", "http.server", "8798", "--bind", "127.0.0.1"], env=dict(_e, SALON_PRUEBA_CHAT="chat-servidor"),
+                     stdout=_sp.DEVNULL, stderr=_sp.DEVNULL)
+    _t.sleep(1.5)
+    _r = _tf.contar_por_entorno("SALON_PRUEBA_CHAT", "NO_EXISTE")
+    check(_r.get("chat-prueba", {}).get("procesos_fondo") == 1, "trabajo despegado vivo cuenta")
+    check("chat-servidor" not in _r, "un servidor de larga vida no cuenta")
+    _vivo.kill(); _srv.kill(); _vivo.wait(); _srv.wait(); _t.sleep(0.5)
+    check("chat-prueba" not in _tf.contar_por_entorno("SALON_PRUEBA_CHAT", "NO_EXISTE"), "trabajo terminado no cuenta")
+except ImportError:
+    print("  (omitida: prueba de trabajo despegado, falta psutil)")
 check(d["resumen"]["vivos"] + d["resumen"]["archivados"] == len(ej["sesiones"]), "resumen cuadra con las sesiones")
 claves = {c["estacion_clave"] for c in d["chats"]}
 check(len(claves) == 10, f"el ejemplo cubre los 10 oficios ({len(claves)})")
