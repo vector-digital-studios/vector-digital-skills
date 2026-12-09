@@ -1,5 +1,6 @@
 """demo_video.py — genera un video SINTÉTICO de una sala (sin cámara, sin personas reales) para probar
-el monitor de punta a punta:  vacío → una silueta entra y cruza → sale → se enciende una lámpara.
+el monitor de punta a punta:  vacío → una silueta entra y cruza → sale → se enciende una lámpara → ATARDECER (toda la escena a la mitad
+de brillo, luz multiplicativa) → una silueta cruza DENTRO del atardecer (el caso que antes se suprimía).
 
 Uso:  uv run --with opencv-python --with numpy python scripts/demo_video.py salida.mp4
       python scripts/monitor.py --video salida.mp4 --intervalo 0 --ignorar-flag --simular-envio --datos <carpeta>
@@ -14,7 +15,7 @@ import numpy as np
 W, H = 1280, 720
 
 
-def sala(brillo=0, rng=None):
+def sala(brillo=0, rng=None, factor=1.0):
     img = np.zeros((H, W, 3), np.uint8)
     img[:] = (92, 98, 104)                                        # pared
     img[int(H * 0.62):] = (60, 78, 96)                            # piso de madera
@@ -32,6 +33,8 @@ def sala(brillo=0, rng=None):
     if brillo:
         img = np.clip(img.astype(int) + brillo, 0, 255).astype(np.uint8)
         cv2.circle(img, (1220, 200), 22, (190, 245, 255), -1)
+    if factor != 1.0:                                             # exposición: la luz MULTIPLICA el cuadro
+        img = np.clip(img.astype(np.float32) * factor, 0, 255).astype(np.uint8)
     if rng is not None:                                           # ruido de sensor
         img = np.clip(img.astype(int) + rng.integers(-3, 4, img.shape), 0, 255).astype(np.uint8)
     return img
@@ -46,12 +49,25 @@ def silueta(img, x):
     return img
 
 
+def _persona_en_atardecer(rng, x):
+    """Silueta dibujada sobre la sala ya atenuada a la mitad (persona + atardecer)."""
+    base = sala(0, None, factor=0.5)
+    img = silueta(base, x)
+    return np.clip(img.astype(int) + rng.integers(-3, 4, img.shape), 0, 255).astype(np.uint8)
+
+
 def cuadros():
     rng = np.random.default_rng(11)
-    plan = [None] * 8 + [220, 420, 600, 600, 600, 820, 1040] + [None] * 6 + ["luz"] * 6
+    plan = ([None] * 8 + [220, 420, 600, 600, 600, 820, 1040] + [None] * 6 + ["luz"] * 6
+            + ["atardecer"] * 8 + [("atardecer", 420), ("atardecer", 600), ("atardecer", 600), ("atardecer", 820)]
+            + ["atardecer"] * 3)
     for p in plan:
         if p == "luz":
             yield sala(70, rng)
+        elif p == "atardecer":
+            yield sala(0, rng, factor=0.5)
+        elif isinstance(p, tuple):
+            yield _persona_en_atardecer(rng, p[1])
         elif p is None:
             yield sala(0, rng)
         else:

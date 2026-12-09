@@ -3,7 +3,7 @@
 **Convierte la webcam de tu PC con Windows en una alarma que se arma sola cuando sales de casa y te
 manda la foto por Telegram: sin nube, sin suscripción y sin modelos de IA.**
 
-![Licencia MIT](https://img.shields.io/badge/licencia-MIT-FF6A00) ![Versión 1.0.0](https://img.shields.io/badge/versión-1.0.0-111214) ![Origen en producción desde jul-2026](https://img.shields.io/badge/origen-en%20producción%20desde%20jul--2026-2ea44f) ![Solo Windows 10/11](https://img.shields.io/badge/plataforma-Windows%2010%2F11-0078D6)
+![Licencia MIT](https://img.shields.io/badge/licencia-MIT-FF6A00) ![Versión 1.2.0](https://img.shields.io/badge/versión-1.2.0-111214) ![Origen en producción desde jul-2026](https://img.shields.io/badge/origen-en%20producción%20desde%20jul--2026-2ea44f) ![Solo Windows 10/11](https://img.shields.io/badge/plataforma-Windows%2010%2F11-0078D6)
 
 > **Solo Windows 10/11.** Usa piezas propias de Windows: la tabla `arp -a` y `Get-NetNeighbor` para saber
 > si tu celular está en la red, los backends de cámara DirectShow/Media Foundation de OpenCV, el
@@ -22,7 +22,9 @@ se arma **contigo dentro de casa**. Una alarma que manda fotos falsas acaba igno
 ## Qué hace
 
 - **Detecta movimiento con OpenCV, sin IA**: compara cada cuadro con una referencia y distingue un
-  cambio de luz (casi todo el cuadro cambia a la vez) de una persona (cambia una región).
+  cambio de luz de una persona. **Compensa la exposición** antes de comparar (la luz multiplica el cuadro,
+  p. ej. un atardecer lo deja a la mitad) y **pide confirmación en un segundo cuadro** antes de alertar, así que
+  un atardecer o un rayo de sol que se va no te despierta.
 - **Te manda dos fotos por Telegram**: *antes* y *ahora*, con un máximo de una alerta cada 2 minutos.
   Guarda además un **mapa de píxeles cambiados** (`mapa_*.jpg`) que no envía salvo que se lo pidas.
 - **Se arma sola cuando tu celular sale de la red** y se desarma cuando vuelve, decidiendo en capa 2
@@ -108,10 +110,10 @@ $ python scripts/autoprueba.py
   OK    cámara: se elige por resolución real aunque el índice cambie tras reiniciar
   ...
 detección OpenCV: SALTADA (sin cv2/numpy)
-autoprueba: 25/25 OK
+autoprueba: 30/30 OK
 ```
-Con OpenCV (`uv run --with opencv-python --with numpy python scripts/autoprueba.py`) suma la prueba de
-detección con cuadros sintéticos: `autoprueba: 26/26 OK`.
+Con OpenCV (`uv run --with opencv-python --with numpy python scripts/autoprueba.py`) suma las pruebas de
+detección con cuadros sintéticos (incluida la luz **multiplicativa** y «persona + atardecer»): `autoprueba: 32/32 OK`.
 
 **2. Ver el monitor trabajar sobre un video sintético** (no abre la cámara ni envía nada)
 ```text
@@ -260,7 +262,7 @@ and `numpy`; everything else is standard library. Copy `config.example.toml` and
 schedule `guardian.py` (every 5 min) and `vigilante.py` (every 10 min) with `schtasks`
 (see `references/programar-tareas.md`).
 
-**Usage.** `python scripts/autoprueba.py` → `autoprueba: 25/25 OK` (26/26 with OpenCV).
+**Usage.** `python scripts/autoprueba.py` → `autoprueba: 30/30 OK` (32/32 with OpenCV).
 `python scripts/monitor.py --video demo.mp4 --intervalo 0 --ignorar-flag --simular-envio` runs the full
 pipeline on a synthetic video without camera or network. `estado.py`, `armar.py`, `desarmar.py` operate it.
 

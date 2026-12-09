@@ -49,7 +49,12 @@ DEFECTO = {
         "area_minima_px": 30000,        # a 640x360 ≈ 13 % del encuadre
         "ancho_proceso": 640,
         "alto_proceso": 360,
-        "fraccion_luz_global": 0.45,    # ≥45 % del encuadre cambiando a la vez = luz, no persona
+        "compensar_exposicion": True,   # divide por la ganancia estimada ANTES de comparar (ver luz.py)
+        "piso_compensado": 20,          # niveles de gris que debe cambiar un píxel tras compensar (antes: umbral fijo 45)
+        "fraccion_luz_global": 0.70,    # ≥70 % a la vez TRAS compensar = cambio no explicable (sin compensar: 0.45)
+        "confirmar_dos_cuadros": True,  # el 1.er cambio es solo candidato; el cuadro siguiente lo confirma
+        "confirmacion_iou_min": 0.30,   # solape mínimo entre la zona del candidato y la del 2.º cuadro
+        "candidato_grande_px": 55000,   # ≈24 % del cuadro: un cambio así que desaparece NO es un rayo de sol (máx. medido 52.094)
         "nivel_quemado": 250,
         "fraccion_quemado": 0.15,
         "refresco_referencia_frames": 30,

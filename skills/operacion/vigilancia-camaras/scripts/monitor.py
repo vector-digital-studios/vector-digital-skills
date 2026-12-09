@@ -25,6 +25,7 @@ import time
 
 import vc_comun as vc
 import detector
+import decision
 import camara
 from telegram import Notificador
 
@@ -117,6 +118,7 @@ def main():
     fin = inicio + a.duracion_min * 60 if a.duracion_min > 0 else float("inf")
     n = movimientos = luces = 0
     ultima_alerta = 0.0
+    pendiente = None          # candidato a alerta a la espera de confirmación (decision.py)
     log(f"MONITOR_START: intervalo {intervalo}s, proceso {det['ancho_proceso']}x{det['alto_proceso']}, "
         f"umbral {det['umbral_pixel']}, área mínima {det['area_minima_px']}px")
     codigo = 0
@@ -134,12 +136,36 @@ def main():
             gris = detector.preparar(frame, det)
             v, razon, cambiados, mascara = detector.analizar(ref, gris, clip_ref, det)
             sello = datetime.datetime.now().strftime("%Y%m%d_%H%M%S") + f"_{n:05d}"
+            emitir = False          # única puerta hacia guardar-fotos + enviar-alerta
             if v == detector.LUZ:
                 luces += 1
                 log(f"LIGHT_CHANGE:{sello}: {razon} — se absorbe en la referencia, sin alerta")
                 ref, ref_color = gris, frame
                 _, clip_ref = detector.metricas(ref, det)
-            elif v == detector.MOVIMIENTO:
+                pendiente = None
+            else:
+                # Confirmación en dos cuadros: el primer cambio es candidato; el siguiente lo
+                # confirma (sigue en la misma zona) o lo descarta (era luz que se fue).
+                hay = (v == detector.MOVIMIENTO)
+                accion, nuevo, detalle = decision.decidir(
+                    cambiados if hay else 0, mascara, pendiente, det)
+                if accion == decision.CANDIDATO:
+                    nuevo.update({"frame": frame.copy(), "ref_color": ref_color.copy(), "razon": razon})
+                    pendiente = nuevo
+                    log(f"CANDIDATO:{sello}: {detalle} — espera confirmación en {intervalo}s")
+                elif accion == decision.ALERTA:
+                    log(f"CANDIDATO_CONFIRMADO:{sello}: {detalle}")
+                    if pendiente is not None:     # se alerta con el cuadro del INICIO del cambio
+                        frame, mascara = pendiente["frame"], pendiente["mascara"]
+                        ref_color, razon = pendiente["ref_color"], pendiente["razon"]
+                    pendiente = None
+                    emitir = True
+                elif accion == decision.DESCARTAR:
+                    log(f"CANDIDATO_DESCARTADO:{sello}: {detalle}")
+                    pendiente = None
+                    ref, ref_color = gris, frame
+                    _, clip_ref = detector.metricas(ref, det)
+            if emitir:
                 movimientos += 1
                 antes = os.path.join(rutas.capturas, f"antes_{sello}.jpg")
                 ahora = os.path.join(rutas.capturas, f"motion_{sello}.jpg")
@@ -170,7 +196,7 @@ def main():
                         log(f"ALERT_FAIL:{sello}")
                 else:
                     log(f"ALERT_COOLDOWN:{sello}: foto guardada, alerta omitida ({enfr:.0f}s entre alertas)")
-            elif n % int(det["refresco_referencia_frames"]) == 0:
+            if not emitir and v == detector.NADA and pendiente is None and n % int(det["refresco_referencia_frames"]) == 0:
                 ref, ref_color = gris, frame            # absorbe cambios graduales de luz
                 _, clip_ref = detector.metricas(ref, det)
             if n % int(det["estado_cada_frames"]) == 0:

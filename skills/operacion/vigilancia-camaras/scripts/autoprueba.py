@@ -22,6 +22,7 @@ sys.path.insert(0, AQUI)
 import vc_comun as vc          # noqa: E402
 import presencia as pz         # noqa: E402
 import detector                # noqa: E402
+import decision                # noqa: E402
 import camara                  # noqa: E402
 import telegram as tg          # noqa: E402
 import guardian as gd          # noqa: E402
@@ -431,12 +432,19 @@ DET = vc.DEFECTO["deteccion"]
 TOT = DET["ancho_proceso"] * DET["alto_proceso"]
 
 
-@prueba("detector.clasificar: luz global 46-100 % → LUZ; persona 26-40 % → MOVIMIENTO; poco → NADA")
+@prueba("detector.clasificar: ≥70 % a la vez (tras compensar) → LUZ; persona 26-60 % → MOVIMIENTO; poco → NADA")
 def _():
-    for frac in (0.46, 0.53, 0.999):
+    # Con compensación de exposición la fracción se mide DESPUÉS de absorber el factor de luz, así que lo
+    # que aún cambia a la vez en ≥70 % del cuadro no lo explica la exposición (quemado, cámara tapada…).
+    # Antes (sin compensar) el corte era 0,45 y «persona + atardecer» (≈50 %) se suprimía como luz.
+    for frac in (0.70, 0.85, 0.999):
         assert detector.clasificar(int(TOT * frac), TOT, 0.0, 0.0, DET)[0] == detector.LUZ, frac
-    for frac in (0.26, 0.33, 0.40):          # incluida una silueta oscura de un tercio del cuadro
+    for frac in (0.26, 0.33, 0.40, 0.46, 0.53, 0.60):   # incluida una silueta oscura de un tercio del cuadro
         assert detector.clasificar(int(TOT * frac), TOT, 0.0, 0.0, DET)[0] == detector.MOVIMIENTO, frac
+    # sin compensar (compensar_exposicion=false) el corte histórico se conserva configurable en 0,45
+    sin = dict(DET, fraccion_luz_global=0.45)
+    for frac in (0.46, 0.53, 0.999):
+        assert detector.clasificar(int(TOT * frac), TOT, 0.0, 0.0, sin)[0] == detector.LUZ, frac
     assert detector.clasificar(20000, TOT, 0.0, 0.0, DET)[0] == detector.NADA
     assert detector.clasificar(int(TOT * 0.2), TOT, 0.30, 0.02, DET)[0] == detector.LUZ     # sol nuevo
     assert detector.clasificar(int(TOT * 0.2), TOT, 0.30, 0.28, DET)[0] == detector.MOVIMIENTO
@@ -525,6 +533,60 @@ def _():
     assert vc.resolver_python(cfg, probar=lambda p: p == sys.executable) == sys.executable
 
 
+
+# ───────────────────────── 8b. confirmación en dos cuadros (lógica pura, sin OpenCV) ─────────────────────────
+class _M:
+    """Máscara de mentira: solo lleva un conjunto de «píxeles» para calcular el solape sin OpenCV."""
+    def __init__(self, px): self.px = set(px)
+    def copy(self): return _M(self.px)
+
+
+def _iou(a, b):
+    u = a.px | b.px
+    return len(a.px & b.px) / float(len(u)) if u else 0.0
+
+
+DEC = {"area_minima_px": 30000, "candidato_grande_px": 45000, "confirmacion_iou_min": 0.30,
+       "confirmar_dos_cuadros": True}
+
+
+@prueba("decision: el primer cambio es solo CANDIDATO; el siguiente en la misma zona lo CONFIRMA")
+def _():
+    zona = _M(range(100))
+    acc, pend, _ = decision.decidir(60000, zona, None, DEC, _iou)
+    assert acc == decision.CANDIDATO and pend["px"] == 60000
+    acc, pend2, _ = decision.decidir(58000, _M(range(10, 110)), pend, DEC, _iou)
+    assert acc == decision.ALERTA and pend2 is None
+
+
+@prueba("decision: un cambio que se va solo y era pequeño (rayo de sol, ~30.600 px) se DESCARTA")
+def _():
+    _, pend, _ = decision.decidir(31000, _M(range(100)), None, DEC, _iou)
+    acc, pend2, _ = decision.decidir(0, _M([]), pend, DEC, _iou)
+    assert acc == decision.DESCARTAR and pend2 is None
+
+
+@prueba("decision: un cambio GRANDE que desaparece en un cuadro SE ALERTA (persona que cruza rápido)")
+def _():
+    _, pend, _ = decision.decidir(60000, _M(range(100)), None, DEC, _iou)
+    acc, _, det = decision.decidir(0, _M([]), pend, DEC, _iou)
+    assert acc == decision.ALERTA and "grande" in det
+
+
+@prueba("decision: un cambio que se MUEVE a otra zona sin solape no confirma (se descarta)")
+def _():
+    _, pend, _ = decision.decidir(40000, _M(range(100)), None, DEC, _iou)
+    acc, _, _ = decision.decidir(40000, _M(range(500, 600)), pend, DEC, _iou)
+    assert acc == decision.DESCARTAR
+
+
+@prueba("decision: con la confirmación apagada se alerta a la primera, como antes")
+def _():
+    acc, pend, _ = decision.decidir(60000, _M(range(10)), None, dict(DEC, confirmar_dos_cuadros=False), _iou)
+    assert acc == decision.ALERTA and pend is None
+    assert decision.decidir(100, _M([]), None, DEC, _iou)[0] == decision.NADA
+
+
 # ───────────────────────── 9. detección con cuadros sintéticos (si hay OpenCV) ─────────────────────────
 TIENE_CV = all(importlib.util.find_spec(m) for m in ("cv2", "numpy"))
 if TIENE_CV:
@@ -551,7 +613,43 @@ if TIENE_CV:
         assert veredicto(base.copy()) == detector.NADA
         assert veredicto(persona) == detector.MOVIMIENTO
         assert veredicto(oscura) == detector.MOVIMIENTO
-        assert veredicto(luz) == detector.LUZ
+        # La luz AÑADIDA (+90) la absorbe la compensación de exposición: ya no queda cambio que clasificar
+        # (NADA). Lo esencial es que NUNCA sea MOVIMIENTO.
+        assert veredicto(luz) in (detector.LUZ, detector.NADA), "luz aditiva no es movimiento"
+
+    @prueba("OpenCV: la luz es MULTIPLICATIVA — atardecer ×0,5 y degradado no son movimiento; persona + atardecer SÍ")
+    def _():
+        import numpy as np
+        h, w = 720, 1280
+        rng = np.random.default_rng(11)
+        base = np.tile(np.linspace(60, 140, w, dtype=np.float32), (h, 1))
+        base[400:700, 160:520] = 40
+        base[120:600, 940:1240] = 105
+        base += rng.normal(0, 2, base.shape).astype(np.float32)
+
+        def bgr(g):
+            g = np.clip(g, 0, 255).astype(np.uint8)
+            return np.dstack([g, g, g])
+
+        ref = detector.preparar(bgr(base), DET)
+        _, clip_ref = detector.metricas(ref, DET)
+
+        def veredicto(img):
+            return detector.analizar(ref, detector.preparar(bgr(img), DET), clip_ref, DET)[0]
+
+        def persona(b, x0=420, x1=860):
+            p = b.copy()
+            p[80:700, x0:x1] = 18
+            return p
+
+        degradado = base * np.linspace(1.0, 0.4, w, dtype=np.float32)[None, :]
+        assert veredicto(base * 0.5) != detector.MOVIMIENTO, "atardecer ×0,5 no es movimiento"
+        assert veredicto(np.clip(base * 1.8, 0, 255)) != detector.MOVIMIENTO, "luz ×1,8 no es movimiento"
+        assert veredicto(degradado) != detector.MOVIMIENTO, "un degradado de luz no es movimiento"
+        assert veredicto(persona(base)) == detector.MOVIMIENTO
+        # El caso que antes cegaba al sistema: la persona + atardecer superaba el 45 % y se suprimía como luz.
+        assert veredicto(persona(base * 0.5)) == detector.MOVIMIENTO, "persona + atardecer debe verse"
+        assert veredicto(persona(degradado)) == detector.MOVIMIENTO, "persona + degradado de luz debe verse"
 else:
     print("  SALTADA detección con OpenCV: cv2/numpy no instalados en este Python "
           "(prueba: uv run --with opencv-python --with numpy python scripts/autoprueba.py)")

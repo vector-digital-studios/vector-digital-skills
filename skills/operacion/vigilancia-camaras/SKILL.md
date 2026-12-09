@@ -1,7 +1,7 @@
 ---
 name: vigilancia-camaras
 description: "Usar para vigilar una cámara en Windows con OpenCV y alertas por Telegram"
-version: 1.1.0
+version: 1.2.0
 author: Vector Digital
 license: MIT
 metadata:
@@ -34,6 +34,8 @@ No apuntes la cámara a espacios ajenos ni a zonas íntimas.
 | `guardian.py` | Tarea cada 5 min: presencia → histéresis → barrera → armar/desarmar/relanzar | no |
 | `vigilante.py` | Tarea cada 10 min: reactiva la tarea del guardián y vigila su latido | no |
 | `monitor.py` | Lee la cámara, decide LUZ/MOVIMIENTO y manda fotos | **sí** |
+| `luz.py` | Compensa la exposición por bloques antes de comparar (atardecer, auto-exposición) | **sí** |
+| `decision.py` | Candidato → confirmación en un 2.º cuadro; lógica pura | no |
 | `presencia.py` | Una lectura PRESENTE/AUSENTE/INCIERTO (`--confirmar` aplica la barrera) | no |
 | `camara.py` | Lista cámaras con su resolución real y elige por resolución | **sí** |
 | `armar.py` / `desarmar.py` / `estado.py` | Operación manual y estado verificable | no |
@@ -67,6 +69,13 @@ Configuración: `config.example.toml` → `<datos>/config.toml`; `.env.example` 
   desarma o usa `--forzar` sabiendo que el monitor puede ver cuadros inestables.
 - **Cámara equivocada = no vigilar.** `CAMERA_WRONG` / `REFUSING_TO_MONITOR` en `monitor.log` es el diseño
   funcionando, no una avería: revisa que la cámara correcta esté conectada y libre.
+- **La luz es MULTIPLICATIVA.** Una falsa alarma al atardecer o por auto-exposición no se arregla subiendo
+  umbrales: se compensa la exposición (`luz.py`) antes de comparar. Al probar la detección usa cuadros
+  multiplicados (×0,5, ×1,8, degradados), nunca solo «+90»: una prueba aditiva pasa mientras la falsa alarma real
+  se cuela. Si en `monitor.log` ves `CANDIDATO_DESCARTADO`, el sistema evitó una falsa alarma: no es un fallo.
+- **Sensibilidad y falsas alarmas son la misma perilla.** `piso_compensado` y `candidato_grande_px` se mueven con
+  evidencia (tabla en `references/lecciones.md`); di al dueño el límite real: un rayo de sol local y una persona
+  oscura sobre un cuarto oscuro (~8 niveles de contraste) no se resuelven con píxeles.
 - **No bajes umbrales sin evidencia.** Las falsas alarmas entrenan a ignorar las verdaderas; mira
   `LIGHT_CHANGE` / `MOTION_DETECTED` en `monitor.log` antes de tocar `umbral_pixel` o `area_minima_px`.
 - **Privacidad de las capturas.** No abras, describas ni analices fotos de vigilancia salvo que el dueño
@@ -78,6 +87,6 @@ Configuración: `config.example.toml` → `<datos>/config.toml`; `.env.example` 
   quites la barrera.
 
 ## Verificación
-- `python scripts/autoprueba.py` → `autoprueba: 25/25 OK` sin OpenCV; `26/26` con OpenCV.
+- `python scripts/autoprueba.py` → `autoprueba: 30/30 OK` sin OpenCV; `32/32` con OpenCV.
 - `python scripts/estado.py` → una línea con ARMADO/DESARMADO, PID y latido.
 - Tras programar: a los 5 min, `estado.py` debe mostrar un latido reciente.

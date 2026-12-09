@@ -25,6 +25,33 @@ Se cuentan sin datos personales; la fecha indica el orden en que aparecieron.
 | 18 | Capturas borradas al desarmar | `rm -rf` de la carpeta en el desarme | Retención por antigüedad (`retencion_dias`, 15 por defecto); el desarme ya no borra |
 | 19 | Una alerta salió con una sola foto y no había con qué comparar | La referencia vivía solo en memoria y el envío tomaba «las dos últimas detecciones» | La referencia a color se guarda como `antes_<sello>` y la alerta siempre es `antes` + `motion` del mismo sello; el mapa (`mapa_<sello>`) se guarda y se envía solo a petición |
 
+| 20 | Falsa alarma al atardecer: «movimiento» donde solo bajó la luz | La escena entera se multiplicó por ~0,5; solo la parte clara cruzó el umbral (14 %, bajo el corte global del 45 %) y entró como movimiento | Compensación de exposición por bloques antes de comparar (`luz.py`) + confirmación en dos cuadros (`decision.py`) |
+| 21 | El sistema no veía a una persona durante un atardecer | «Persona + atardecer» superaba el 45 % del cuadro y se suprimía como luz | Tras compensar, el corte global sube a 0,70: la exposición ya no explica el cambio |
+| 22 | Las pruebas pasaban mientras la falsa alarma real se colaba | La prueba de luz sumaba un valor fijo (aditiva); la luz real es multiplicativa | Casos multiplicativos y degradados en `autoprueba.py`; moraleja: una prueba debe modelar la causa real |
+
+## Sensibilidad y falsas alarmas son la MISMA perilla (medido el 8-dic-2026)
+
+Banco con 12 contrastes de persona (silueta sobre fondos de 140, 90 y 45 niveles) y 48 casos de luz
+(multiplicativa, degradados horizontal y vertical, rayos locales). `piso` = niveles de gris que debe cambiar un
+píxel *después* de compensar:
+
+| piso | personas vistas (de 12) | falsas por luz global/degradado | rayos locales >30.000 px | rayos ≥45.000 px |
+|---|---|---|---|---|
+| 27 | 6 | 0/30 | 6/18 | 2/18 |
+| **20** (por defecto) | 7 | 0/30 | 6/18 | 4/18 |
+| 15 | 8 | 0/30 | 8/18 | 4/18 |
+| 12 | 9 | 0/30 | 12/18 | 6/18 |
+| 10 | 10 | 0/30 | 12/18 | 8/18 |
+
+Lectura: bajar el piso mete más personas pero también más rayo de sol local; **no hay ajuste gratuito**. Se
+eligió el lado conservador: una falsa alarma molesta y, repetida, enseña a ignorar las verdaderas. El rayo local más grande medido
+fue de 52.094 px, de ahí `candidato_grande_px = 55000`: con 45.000 se colaban 4 de 18.
+
+**Contraste mínimo que se ve** (silueta vs. fondo, en niveles de 255): con ≥ 42 la ven el método anterior y el
+nuevo; entre 21 y 27 sobre fondo claro el nuevo puede perderla (el umbral fijo de 45 era más sensible ahí y a
+cambio no distinguía la luz); por debajo de ~14 no la ve ninguno. Una persona de ropa oscura en un cuarto ya
+oscuro (fondo 42 → silueta 35: **8 niveles**) queda fuera del alcance de este sistema, sea cual sea el umbral.
+
 ## Hallazgo nuevo al portar (no estaba documentado en el original)
 
 `arp -d` **requiere privilegios de administrador** en Windows 10/11 (verificado: «La operación solicitada

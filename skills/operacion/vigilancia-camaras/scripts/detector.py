@@ -48,7 +48,16 @@ def metricas(gris, det):
 
 
 def analizar(ref, gris, clip_ref, det):
-    cambiados, mascara = comparar(ref, gris, det)
+    """Compara y clasifica. Con `compensar_exposicion` divide por la ganancia estimada antes de restar
+    (ver luz.py); si ese módulo falla, cae a la comparación cruda: nunca se queda ciego por esto."""
+    if det.get("compensar_exposicion", True):
+        try:
+            import luz
+            cambiados, mascara, _ = luz.comparar_compensado(ref, gris, det["umbral_pixel"], det.get("piso_compensado"))
+        except Exception:
+            cambiados, mascara = comparar(ref, gris, det)
+    else:
+        cambiados, mascara = comparar(ref, gris, det)
     _, clip = metricas(gris, det)
     v, razon = clasificar(cambiados, gris.size, clip, clip_ref, det)
     return v, razon, cambiados, mascara
