@@ -1,5 +1,16 @@
 # Changelog — rewind-anual
 
+## 1.1.0 — 2026-12-13
+
+- Tarjeta «Tu nivel»: compara días al mes, mensajes por día, tokens al mes y gasto por día con referencias
+  públicas fechadas (`templates/referencias.json`: Epoch AI, Jellyfish, Viberank), en «veces».
+- Tarjeta «Lo que rindió»: costo por entrega, entregas a la primera, retrabajo, autonomía (horas del sistema
+  solo por hora del usuario), pedido→entrega e idea→publicado.
+- `rewind_stats.py`: bloques `rendimiento` y `ritmo`; opciones `--entregas` y `--correcciones`.
+- `tarjetas.py`: 14 tarjetas numeradas por posición; `--referencias` y `--sin-referencias`.
+- Estilos de perfil y cierre por clase (ya no dependen del número de tarjeta).
+- Autoprueba: 22 comprobaciones.
+
 ## 1.0.0 — 2026-12-13
 
 Primera versión pública. Nace del Rewind 2026 de Vector Digital (17-jul a 13-dic-2026: 2.263 sesiones y

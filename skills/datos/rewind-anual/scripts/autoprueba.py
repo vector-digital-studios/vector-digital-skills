@@ -24,7 +24,7 @@ with tempfile.TemporaryDirectory() as d:
       input_tokens int, output_tokens int, cache_read_tokens int, cache_write_tokens int, reasoning_tokens int,
       estimated_cost_usd real);
     create table messages(id integer primary key, session_id text, role text, timestamp real, tool_name text,
-      tool_calls text);
+      tool_calls text, content text);
     create table session_model_usage(session_id text, model text, task text, billing_provider text,
       first_seen real, api_call_count int);""")
     base = dt.datetime(2026, 3, 2, 9, 0).timestamp()  # lunes
@@ -40,14 +40,20 @@ with tempfile.TemporaryDirectory() as d:
         for rafaga in (-7 * 3600, 0):  # 2:00 y 9:00 del mismo día
             for k in range(3):
                 mid += 1
-                c.execute("insert into messages values(?,?,?,?,?,?)",
-                          (mid, sid, "user", base + dia * 86400 + rafaga + k * 300, None, None))
+                txt = "corrige el título, está mal" if (dia == 3 and rafaga == 0 and k == 0) else "sigamos"
+                c.execute("insert into messages values(?,?,?,?,?,?,?)",
+                          (mid, sid, "user", base + dia * 86400 + rafaga + k * 300, None, None, txt))
         mid += 1
-        c.execute("insert into messages values(?,?,?,?,?,?)", (mid, sid, "tool", base + dia * 86400 + 60, "terminal", None))
+        c.execute("insert into messages values(?,?,?,?,?,?,?)", (mid, sid, "tool", base + dia * 86400 + 60, "terminal", None, None))
+        if dia % 2 == 0:  # entrega 10 min después del primer mensaje de las 9:00
+            mid += 1
+            c.execute("insert into messages values(?,?,?,?,?,?,?)",
+                      (mid, sid, "assistant", base + dia * 86400 + 600, None,
+                       json.dumps([{"function": {"name": "terminal", "arguments": json.dumps({"command": "git push origin main"})}}]), None))
         mid += 1
-        c.execute("insert into messages values(?,?,?,?,?,?)",
+        c.execute("insert into messages values(?,?,?,?,?,?,?)",
                   (mid, sid, "assistant", base + dia * 86400 + 30, None,
-                   json.dumps([{"function": {"name": "skill_view", "arguments": json.dumps({"name": "mi-skill"})}}])))
+                   json.dumps([{"function": {"name": "skill_view", "arguments": json.dumps({"name": "mi-skill"})}}]), None))
         c.execute("insert into session_model_usage values(?,?,?,?,?,?)", (sid, "modelo-a", "", "p", 0, 3))
         c.execute("insert into session_model_usage values(?,?,?,?,?,?)", (sid, "modelo-a", "vision", "p", 0, 1))
         c.execute("insert into session_model_usage values(?,?,?,?,?,?)", (sid, "modelo-b", "", "p", 0, 1))
@@ -73,11 +79,24 @@ with tempfile.TemporaryDirectory() as d:
     check(he["estimado"] == 4.5 and he["bloques"] == 18, f"horas efectivas 4,5 en 18 ráfagas: {he}")
     check(st["tokens"]["total"] == 9 * 10000 and st["tokens"]["pct_cache"] == 80.0, f"tokens 90.000, 80 % caché: {st['tokens']}")
     check([p[0] for p in st["proyectos"]] == ["Canal", "Web"], f"proyectos por título: {st['proyectos']}")
+    rd = st["rendimiento"]
+    check(rd["retrabajo"]["mensajes"] == 1 and rd["retrabajo"]["conversaciones"] == 1,
+          f"1 mensaje de corrección en 1 conversación: {rd['retrabajo']}")
+    check(rd["entregas"]["conversaciones_con_entrega"] == 4 and rd["entregas"]["pct_a_la_primera"] == 100.0,
+          f"4 conversaciones con entrega (git push), todas sin corrección: {rd['entregas']}")
+    check(rd["entregas"]["costo_por_entrega_usd"] == round(4.5 / 4, 2), f"costo por entrega 1,12: {rd['entregas'].get('costo_por_entrega_usd')}")
+    check(rd["pedido_a_entrega_min"]["mediana"] == 430, f"pedido→entrega 430 min (2:00→9:10): {rd['pedido_a_entrega_min']}")
+    check(rd["autonomia"]["pct_tokens_autonomos"] == 0 and rd["autonomia"]["horas_sistema_solo"] == 0,
+          f"sin tokens ni horas autónomas en la tarea vacía: {rd['autonomia']}")
+    check(st["ritmo"]["mensajes_dia_activo"] == 6.0, f"6 mensajes por día activo: {st['ritmo']}")
     check(st["dias_sin_conversacion"] == [4], f"el día sin conversación queda marcado: {st['dias_sin_conversacion']}")
     tx = json.load(open(os.path.join(AQUI, "..", "templates", "textos_ejemplo.json"), encoding="utf-8"))
     rc = tarjetas.main(["--stats", out, "--textos", os.path.join(AQUI, "..", "templates", "textos_ejemplo.json"), "--out", d])
     h = open(os.path.join(d, "tarjetas.html"), encoding="utf-8").read()
-    check(rc == 0 and h.count("<section") == 12, f"12 tarjetas: {h.count('<section')}")
+    check(rc == 0 and h.count("<section") == 14, f"14 tarjetas: {h.count('<section')}")
+    check('id="t11" class="nivel"' in h and 'id="t12" class="rend"' in h and 'id="t13" class="perfil"' in h,
+          "nivel, rendimiento y perfil numerados en orden")
+    check("tú: 6<" in h and "US$ 1,12" in h, "las cifras de nivel y rendimiento aparecen en sus tarjetas")
     check("None" not in h and "{" not in h.split("<body>")[1].split("<script>")[0], "sin huecos ni marcadores sin rellenar")
     check("54" in h and "≈4<span" in h, "las cifras del registro aparecen en las tarjetas")
     check(tarjetas.n(15206.4) == "15.206" and tarjetas.n(3.14, 1) == "3,1", "formato numérico en español")

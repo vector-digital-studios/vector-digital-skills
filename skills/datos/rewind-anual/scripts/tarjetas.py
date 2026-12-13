@@ -9,7 +9,7 @@ pantalla y guarda carpeta/t01.png … t12.png (780×1440, escala 2). Las cifras 
 pone lo que no se puede medir (nombres, notas manuscritas, reglas, cierre). Ejemplo: templates/textos_ejemplo.json.
 Solo biblioteca estándar. Si una cifra no existe en stats.json, la tarjeta la omite en vez de inventarla.
 """
-import argparse, html, json, os, shutil, subprocess, sys
+import argparse, html, json, os, re, shutil, subprocess, sys
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
@@ -142,16 +142,61 @@ def construir(st, tx):
  <div class="big" style="font-size:62px;margin-top:6px">{n(tk["total"]/1e6)}<span style="font-size:22px;letter-spacing:0;font-weight:600"> millones</span></div>
  <div style="font-size:15px;margin-top:10px;line-height:1.45">El {n(tk["pct_cache"])} % releído de caché; {n(tk["output_tokens"]/1e6)} millones escritos por el agente.</div>
  {mano(notas.get("t10", f"A precio de lista, por uso: unos US$ {n(st['costo_estimado_usd'], 0)}." if st.get("costo_estimado_usd") else ""))}</section>''')
-    # 11 perfil
+    # nivel: comparación con referencias públicas
+    ref = tx.get("_referencias") or []
+    ri = st.get("ritmo") or {}
+    filas = []
+    for r in ref:
+        v = ri.get(r["metrica"])
+        if v is None or not r.get("umbral"):
+            continue
+        x = v / r["umbral"]
+        fmt = (lambda y: f"{n(y/1e6)} M") if "tokens" in r["metrica"] else (
+              (lambda y: f"US$ {n(y)}") if "usd" in r["metrica"] else (lambda y: n(y, 1 if y < 100 and y % 1 else 0)))
+        filas.append(f'<div><span class="t">{e(r["texto"])}<small>{e(r["grupo"])}: {fmt(r["umbral"])} · tú: {fmt(v)}'
+                     f'</small></span><span class="v{" o" if x >= 1 else ""}">{n(x, 1)}×</span></div>')
+    if filas:
+        fuentes = sorted({r["fuente"].split(",")[0].split(" vía")[0].split(" (")[0] for r in ref})
+        S.append(f'''<section id="tNIVEL" class="nivel">{top(f"{len(S):02d}", "Tu nivel")}
+ <div style="font-size:30px;font-weight:800;letter-spacing:-.02em;margin-top:24px;line-height:1.05">Contra el resto<br>del mundo</div>
+ <div class="cmp">{"".join(filas)}</div>{mano(notas.get("t_nivel", ""), "margin-top:12px;font-size:25px")}
+ <div class="foot">Fuentes públicas: {e(", ".join(fuentes))}. Grupos distintos: referencia, no ranking.</div></section>''')
+    # rendimiento: lo que produjo el uso
+    rd = st.get("rendimiento") or {}
+    ce = rd.get("entregas", {}); rt = rd.get("retrabajo", {}); au = rd.get("autonomia", {})
+    cel = []
+    if ce.get("costo_por_entrega_usd") is not None:
+        cel.append((f"US$ {n(ce['costo_por_entrega_usd'], 2)}", f"por entrega ({n(ce['conversaciones_con_entrega'])} conversaciones que publicaron algo)"))
+    if ce.get("pct_a_la_primera") is not None:
+        cel.append((f"{n(ce['pct_a_la_primera'])} %", "de las entregas salieron sin que tuvieras que corregir"))
+    if rt.get("de"):
+        cel.append((f"{n(rt['pct_mensajes'], 1)} %", "de tus mensajes fueron para corregir o pedir rehacer"))
+    if au.get("por_hora_usuario") is not None:
+        cel.append((f"{n(au['por_hora_usuario'], 2)} h", "trabajó el sistema solo por cada hora tuya"))
+    pe = (rd.get("pedido_a_entrega_min") or {}).get("mediana")
+    if pe is not None:
+        cel.append((f"{n(pe)} min", "del pedido a la entrega, en la mitad de los casos"))
+    ip = (rd.get("idea_a_publicado_dias") or {}).get("mediana")
+    if ip is not None:
+        cel.append((f"{n(ip, 1)} días", "de la primera idea al primer resultado publicado, por proyecto"))
+    if cel:
+        S.append(f'''<section id="tREND" class="rend">{top(f"{len(S):02d}", "Lo que rindió")}
+ <div style="font-size:30px;font-weight:800;letter-spacing:-.02em;margin-top:24px;line-height:1.05">No cuánto usaste,<br>sino cuánto salió</div>
+ <div class="cells">{"".join(f"<div><b>{e(v)}</b><span>{e(l)}</span></div>" for v, l in cel[:6])}</div>
+ {mano(notas.get("t_rend", ""), "margin-top:12px;font-size:25px")}
+ <div class="foot">Estimado. Entrega = acción que publica algo; corrección = mensaje tipo «corrige», «está mal».</div></section>''')
+    # perfil
     reglas = "".join(f"<p>{e(r)}</p>" for r in tx.get("reglas", []))
-    S.append(f'''<section id="t11">{top("10", "Tu perfil " + str(anio), True)}
+    S.append(f'''<section id="tPERFIL" class="perfil">{top(f"{len(S):02d}", "Tu perfil " + str(anio), True)}
  <h2>{tx.get("perfil_titulo", "El que construye<br>de madrugada.")}</h2>
  <div class="rules">{reglas}</div>
  <div class="foot" style="color:#17181B;font-size:12px;line-height:1.5">{e(tx.get("perfil_pie", ""))}</div></section>''')
     # 12 cierre
-    S.append(f'''<section id="t12"><svg fill="var(--o)"><use href="#v"/></svg>
+    S.append(f'''<section id="tCIERRE" class="cierre"><svg fill="var(--o)"><use href="#v"/></svg>
  <h2>{tx.get("cierre_titulo", str(int(anio)+1) + " empieza<br>con ventaja.")}</h2>
  <p>{e(tx.get("cierre_texto", ""))}</p>{mano(tx.get("firma", ""), "font-size:30px;margin-top:28px")}</section>''')
+    k = iter(range(1, 100))
+    S = [re.sub(r'<section id="t[A-Z0-9]+"', lambda m: f'<section id="t{next(k):02d}"', x, count=1) for x in S]
     css = open(os.path.join(AQUI, "..", "templates", "estilo.css"), encoding="utf-8").read()
     if tx.get("color"):
         css = css.replace("--o:#FF6A00", "--o:" + tx["color"])
@@ -190,8 +235,13 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--stats", required=True); ap.add_argument("--textos", required=True)
     ap.add_argument("--out", required=True); ap.add_argument("--png", action="store_true"); ap.add_argument("--chrome")
+    ap.add_argument("--referencias", help="JSON de comparación pública (por defecto templates/referencias.json)")
+    ap.add_argument("--sin-referencias", action="store_true", help="omite la tarjeta «Tu nivel»")
     a = ap.parse_args(argv)
     st = json.load(open(a.stats, encoding="utf-8")); tx = json.load(open(a.textos, encoding="utf-8"))
+    ruta_ref = a.referencias or os.path.join(AQUI, "..", "templates", "referencias.json")
+    if "_referencias" not in tx and os.path.exists(ruta_ref) and not a.sin_referencias:
+        tx["_referencias"] = json.load(open(ruta_ref, encoding="utf-8")).get("comparaciones", [])
     if st.get("vacio"):
         print("sin mensajes en el rango: no hay Rewind que contar"); return 2
     os.makedirs(a.out, exist_ok=True)

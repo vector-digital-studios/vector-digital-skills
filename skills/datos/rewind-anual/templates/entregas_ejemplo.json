@@ -1,0 +1,6 @@
+{
+ "_nota": "Qué cuenta como entrega: regex sobre las llamadas a herramientas del agente (comandos, argumentos). Ajústalo a tu flujo: lo que sale al mundo, no los borradores.",
+ "Código publicado": "git push|gh pr merge|gh release create|npm publish",
+ "Despliegue": "vercel[^\"\\n]{0,80}--prod|netlify deploy[^\"\\n]{0,40}--prod|wrangler (pages )?deploy|firebase deploy|fly deploy",
+ "Publicación en redes o video": "youtube[^\"\\n]{0,40}upload|graph\\.facebook\\.com[^\"\\n]{0,80}(media_publish|videos)|tiktok[^\"\\n]{0,60}publish"
+}

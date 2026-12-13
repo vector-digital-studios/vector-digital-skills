@@ -71,13 +71,26 @@ section::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:
 .leg{margin-top:24px;font-size:13px;line-height:1.9}
 .leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:-1px}
 /* 10 personalidad */
-#t11{background:var(--o);color:var(--c)}
-#t11 .top{color:var(--c)}
-#t11 h2{font-size:46px;font-weight:800;line-height:1.02;letter-spacing:-.035em;margin-top:30px}
+section.perfil{background:var(--o);color:var(--c)}
+section.perfil .top{color:var(--c)}
+section.perfil h2{font-size:46px;font-weight:800;line-height:1.02;letter-spacing:-.035em;margin-top:30px}
 .rules{margin-top:24px}
 .rules p{text-wrap:balance;font-family:Caveat,cursive;font-size:27px;line-height:1.1;padding:9px 0;border-top:2px solid rgba(23,24,27,.25)}
 /* 11 cierre */
-#t12{display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
-#t12 svg{width:84px;height:80px}
-#t12 h2{font-size:52px;font-weight:800;line-height:.95;letter-spacing:-.04em;margin-top:28px}
-#t12 p{font-size:15px;line-height:1.5;margin-top:20px;color:#cfcac2;max-width:320px}
+section.cierre{display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+section.cierre svg{width:84px;height:80px}
+section.cierre h2{font-size:52px;font-weight:800;line-height:.95;letter-spacing:-.04em;margin-top:28px}
+section.cierre p{font-size:15px;line-height:1.5;margin-top:20px;color:#cfcac2;max-width:320px}
+
+section.nivel .cmp{margin-top:22px}
+section.nivel .cmp div{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid #2e2f35}
+section.nivel .cmp .t{flex:1;font-size:14px;font-weight:600;line-height:1.25}
+section.nivel .cmp .t small{display:block;font-size:11px;font-weight:400;color:#9a9aa2;margin-top:3px}
+section.nivel .cmp .v{font-size:26px;font-weight:800;letter-spacing:-.02em;min-width:74px;text-align:right}
+section.nivel .cmp .v.o{color:var(--o)}
+section.nivel .cmp{margin-top:16px}
+section.rend .cells{margin-top:18px;gap:8px}
+section.rend .cells div{min-height:0;padding:12px 12px 13px}
+section.rend .cells b{font-size:26px;white-space:nowrap}
+section.rend .cells span{font-size:11.5px;margin-top:4px}
+section.nivel .foot,section.rend .foot{font-size:10px;letter-spacing:.03em;line-height:1.4}

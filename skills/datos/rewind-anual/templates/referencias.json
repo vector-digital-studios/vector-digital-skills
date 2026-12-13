@@ -1,0 +1,53 @@
+{
+ "_nota": "Referencias públicas para la tarjeta «Tu nivel». Cada una con fuente y fecha; actualízalas cada año. 'umbral' = valor que marca el corte del grupo citado.",
+ "comparaciones": [
+  {
+   "metrica": "dias_activos_mes",
+   "umbral": 21,
+   "texto": "Usuarios de ChatGPT activos 21 días o más al mes",
+   "grupo": "10,5 % de los usuarios activos",
+   "fuente": "Epoch AI, ChatGPT usage explorer (dic-2025)",
+   "url": "https://epoch.ai/latest/introducing-the-chatgpt-usage-explorer"
+  },
+  {
+   "metrica": "mensajes_dia_activo",
+   "umbral": 4.3,
+   "texto": "Mensajes por día de un usuario semanal de ChatGPT",
+   "grupo": "promedio",
+   "fuente": "Epoch AI (jul-2025)",
+   "url": "https://epoch.ai/latest/introducing-the-chatgpt-usage-explorer"
+  },
+  {
+   "metrica": "tokens_mes_humanos",
+   "umbral": 51000000,
+   "texto": "Tokens al mes, programador típico con agentes",
+   "grupo": "mediana (p50)",
+   "fuente": "Jellyfish, 12.000 programadores (1T-2026)",
+   "url": "https://jellyfish.co/blog/is-tokenmaxxing-cost-effective-new-data-from-jellyfish-explains/"
+  },
+  {
+   "metrica": "tokens_mes_humanos",
+   "umbral": 380000000,
+   "texto": "Tokens al mes, 10 % más intenso",
+   "grupo": "p90",
+   "fuente": "Jellyfish (1T-2026)",
+   "url": "https://jellyfish.co/blog/is-tokenmaxxing-cost-effective-new-data-from-jellyfish-explains/"
+  },
+  {
+   "metrica": "tokens_mes_humanos",
+   "umbral": 2150000000,
+   "texto": "Tokens al mes, 2 % con varios agentes en paralelo",
+   "grupo": "top 2 %",
+   "fuente": "Jellyfish vía WorkOS (500 M por semana)",
+   "url": "https://workos.com/blog/nicholas-arcolano-jellyfish-token-maxing-diminishing-returns"
+  },
+  {
+   "metrica": "costo_dia_activo_usd",
+   "umbral": 29,
+   "texto": "Gasto equivalente por día, ranking de usuarios intensos",
+   "grupo": "mediana del ranking",
+   "fuente": "Viberank, State of AI Coding Spend (jun-2026)",
+   "url": "https://www.viberank.app/blog/state-of-ai-coding-2026"
+  }
+ ]
+}

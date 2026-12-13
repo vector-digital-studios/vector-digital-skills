@@ -14,7 +14,7 @@ Uso:
 - --pausa: minutos máximos entre dos mensajes del usuario para contarlos como trabajo continuo
   (las horas efectivas son una estimación; el JSON trae también el rango con 15 y 30 min).
 """
-import argparse, collections, datetime as dt, json, re, sqlite3, sys
+import argparse, collections, datetime as dt, json, os, re, sqlite3, sys
 
 HUMANAS = ("telegram", "cli", "desktop", "discord", "slack", "whatsapp", "signal", "web", "api_server")
 
@@ -27,21 +27,32 @@ def columnas(c, tabla):
     return {r[1] for r in c.execute(f"pragma table_info({tabla})")}
 
 
-def cargar(dbs, desde, hasta):
+def cargar(dbs, desde, hasta, entregas=None):
     ses, msgs, uso = {}, {}, {}
+    pats = [(k, re.compile(v, re.I)) for k, v in (entregas or {}).items()]
+
+    def tipo_entrega(tc):
+        if not tc or not pats:
+            return None
+        hits = [k for k, rx in pats if rx.search(tc)]
+        return "|".join(hits) or None
+
     for path in dbs:
         c = abrir(path)
+        c.create_function("tipo_entrega", 1, tipo_entrega, deterministic=True)
         cs = columnas(c, "sessions")
         campos = [x for x in ("id", "source", "started_at", "title", "message_count", "input_tokens", "output_tokens",
                               "cache_read_tokens", "cache_write_tokens", "reasoning_tokens", "estimated_cost_usd")
                   if x in cs]
         for r in c.execute(f"select {','.join(campos)} from sessions where started_at between ? and ?", (desde, hasta)):
             ses[r[0]] = dict(zip(campos, r))
-        for mid, sid, role, ts, tn, tc in c.execute(
+        for mid, sid, role, ts, tn, tc, txt, ent in c.execute(
                 "select id, session_id, role, timestamp, tool_name, "
-                "case when tool_calls like '%skill_view%' then tool_calls end from messages "
-                "where timestamp between ? and ?", (desde, hasta)):
-            msgs[(sid, mid, ts)] = (sid, role, ts, tn, tc)
+                "case when tool_calls like '%skill_view%' then tool_calls end, "
+                "case when role = 'user' then substr(content, 1, 400) end, "
+                "case when role = 'assistant' and tool_calls is not null then tipo_entrega(tool_calls) end "
+                "from messages where timestamp between ? and ?", (desde, hasta)):
+            msgs[(sid, mid, ts)] = (sid, role, ts, tn, tc, txt, ent)
         if "session_model_usage" in {r[0] for r in c.execute("select name from sqlite_master")}:
             cu = columnas(c, "session_model_usage")
             extra = [x for x in ("task", "billing_provider", "first_seen") if x in cu]
@@ -65,6 +76,85 @@ def horas_efectivas(ts, pausa_min, extra_s=300):
     return round(tot / 3600, 1), bloques + 1
 
 
+# Mensajes del usuario que corrigen o piden rehacer (español; ajustable con --correcciones).
+CORRECCION = (r"no (es|era) (as[ií]|eso|lo que)|no funciona|no sirve|no se ve (bien|nada)|se ve (mal|soso)|"
+              r"sigue (mal|igual|fallando|sin)|est[aá] mal\b|qued[oó] mal|sale mal|otra vez (mal|lo mismo|falla)|"
+              r"\brehaz|\bcorr[ií]g|\barr[eé]gl|todav[ií]a (falla|sale mal|se ve)|se rompi[oó]|"
+              r"te (equivocaste|olvidaste)|no (te )?ped[ií]\b|no hiciste|no era eso|eso no es|no cumple|"
+              r"est[aá] fallando|no respetaste|ignoraste")
+
+
+def mediana(xs):
+    xs = sorted(xs)
+    if not xs:
+        return None
+    m = len(xs) // 2
+    return xs[m] if len(xs) % 2 else (xs[m - 1] + xs[m]) / 2
+
+
+def rendimiento(ses, msgs, humanas, proyectos, correccion, horas_usuario, costo_total):
+    """Las cuatro métricas de resultado: costo por entrega, retrabajo, autonomía y tiempo hasta entregar."""
+    rx = re.compile(correccion, re.I)
+    usr = [m for m in msgs if m[1] == "user" and m[0] in humanas and m[5]]
+    corr = [m for m in usr if rx.search(m[5])]
+    conv_corr = {m[0] for m in corr}
+    conv_usr = {m[0] for m in usr}
+    out = {"retrabajo": {"mensajes": len(corr), "de": len(usr),
+                         "pct_mensajes": round(100 * len(corr) / len(usr), 1) if usr else 0,
+                         "conversaciones": len(conv_corr), "de_conversaciones": len(conv_usr),
+                         "pct_conversaciones": round(100 * len(conv_corr) / len(conv_usr), 1) if conv_usr else 0}}
+    # entregas: primera acción de entrega por conversación (cualquier fuente: también tareas y subagentes)
+    ent_ses, por_tipo = {}, collections.Counter()
+    for m in msgs:
+        if m[6]:
+            for t in m[6].split("|"):
+                por_tipo[t] += 1
+            if m[0] not in ent_ses or m[2] < ent_ses[m[0]]:
+                ent_ses[m[0]] = m[2]
+    out["entregas"] = {"acciones": sum(por_tipo.values()), "por_tipo": dict(por_tipo.most_common()),
+                       "conversaciones_con_entrega": len(ent_ses)}
+    if ent_ses and costo_total:
+        out["entregas"]["costo_por_entrega_usd"] = round(costo_total / len(ent_ses), 2)
+    if humanas:
+        sin_corr = [s for s in ent_ses if s in humanas and s not in conv_corr]
+        con_ent_h = [s for s in ent_ses if s in humanas]
+        out["entregas"]["pct_a_la_primera"] = round(100 * len(sin_corr) / len(con_ent_h), 1) if con_ent_h else None
+    # del pedido a la entrega, dentro de la misma conversación humana
+    primero = {}
+    for m in usr:
+        if m[0] not in primero or m[2] < primero[m[0]]:
+            primero[m[0]] = m[2]
+    lap = [(ent_ses[s] - primero[s]) / 60 for s in ent_ses if s in primero and ent_ses[s] >= primero[s]]
+    out["pedido_a_entrega_min"] = {"mediana": round(mediana(lap)) if lap else None, "n": len(lap)}
+    # de idea a publicado, por proyecto: primera conversación con su nombre → primera entrega en una de ellas
+    if proyectos:
+        filas = []
+        for nombre, rxp in proyectos.items():
+            sel = [k for k, v in ses.items() if v.get("title") and re.search(rxp, v["title"], re.I)]
+            if not sel:
+                continue
+            ini = min(ses[k]["started_at"] for k in sel)
+            ents = [ent_ses[k] for k in sel if k in ent_ses]
+            if ents:
+                filas.append((nombre, round((min(ents) - ini) / 86400, 1)))
+        out["idea_a_publicado_dias"] = {"por_proyecto": sorted(filas, key=lambda x: x[1]),
+                                        "mediana": mediana([d for _, d in filas])}
+    # autonomía: horas que el sistema trabajó solo (tareas y subagentes) por cada hora del usuario
+    ini, fin = {}, {}
+    for m in msgs:
+        s = m[0]
+        ini[s] = min(ini.get(s, m[2]), m[2]); fin[s] = max(fin.get(s, m[2]), m[2])
+    solas = [k for k, v in ses.items() if v.get("source") in ("cron", "subagent") and k in ini]
+    h_solo = sum(min(fin[k] - ini[k], 6 * 3600) for k in solas) / 3600  # tope 6 h por sesión colgada
+    tok = lambda ks: sum(sum((ses[k].get(x) or 0) for x in ("input_tokens", "output_tokens", "cache_read_tokens",
+                                                           "cache_write_tokens")) for k in ks)
+    t_solo, t_all = tok([k for k, v in ses.items() if v.get("source") in ("cron", "subagent")]), tok(list(ses))
+    out["autonomia"] = {"horas_sistema_solo": round(h_solo, 1),
+                        "por_hora_usuario": round(h_solo / horas_usuario, 2) if horas_usuario else None,
+                        "pct_tokens_autonomos": round(100 * t_solo / t_all, 1) if t_all else 0}
+    return out
+
+
 def skills_abiertas(tool_calls_json):
     out = []
     try:
@@ -80,7 +170,7 @@ def skills_abiertas(tool_calls_json):
     return out
 
 
-def calcular(ses, msgs, uso, desde, hasta, proyectos, pausa):
+def calcular(ses, msgs, uso, desde, hasta, proyectos, pausa, correccion=CORRECCION):
     f = dt.datetime.fromtimestamp
     humanas = {k for k, v in ses.items() if v.get("source") in HUMANAS}
     user_ts = sorted(m[2] for m in msgs if m[1] == "user" and m[0] in humanas)
@@ -129,6 +219,17 @@ def calcular(ses, msgs, uso, desde, hasta, proyectos, pausa):
     st["horas_efectivas"] = {"estimado": h, "bloques": b, "pausa_min": pausa,
                              "rango": [horas_efectivas(user_ts, 15)[0], horas_efectivas(user_ts, 30)[0]],
                              "por_dia_activo": round(h / len(dias), 1)}
+    st["rendimiento"] = rendimiento(ses, msgs, humanas, proyectos, correccion, h, st["costo_estimado_usd"])
+    meses_rango = max(1.0, ((dt.date.fromisoformat(st["ultimo_dia"]) - primero).days + 1) / 30.44)
+    st["ritmo"] = {"meses": round(meses_rango, 2),
+                   "tokens_mes": round(tok["total"] / meses_rango),
+                   "tokens_mes_humanos": round(sum(sum((ses[k].get(x) or 0) for x in (
+                       "input_tokens", "output_tokens", "cache_read_tokens", "cache_write_tokens")) for k in humanas) / meses_rango),
+                   "mensajes_mes": round(len(user_ts) / meses_rango),
+                   "mensajes_dia_activo": round(len(user_ts) / len(dias), 1),
+                   "dias_activos_mes": round(len(dias) / meses_rango, 1),
+                   "costo_mes_usd": round(st["costo_estimado_usd"] / meses_rango),
+                   "costo_dia_activo_usd": round(st["costo_estimado_usd"] / len(dias), 1)}
     largas = sorted((v for v in ses.values() if v.get("title")), key=lambda v: -(v.get("message_count") or 0))[:5]
     st["conversaciones_largas"] = [(v["title"], v.get("message_count")) for v in largas]
     if proyectos:
@@ -146,13 +247,20 @@ def main(argv=None):
     ap.add_argument("--out", required=True)
     ap.add_argument("--desde"); ap.add_argument("--hasta")
     ap.add_argument("--proyectos"); ap.add_argument("--pausa", type=int, default=20)
+    ap.add_argument("--entregas", help="JSON {tipo: regex sobre las llamadas a herramientas}; por defecto "
+                                       "templates/entregas_ejemplo.json")
+    ap.add_argument("--correcciones", help="regex propia para detectar mensajes que corrigen o piden rehacer")
     a = ap.parse_args(argv)
     hoy = dt.date.today()
     desde = dt.datetime.fromisoformat(a.desde or f"{hoy.year}-01-01").timestamp()
     hasta = dt.datetime.fromisoformat(a.hasta or f"{hoy.year}-12-31").replace(hour=23, minute=59, second=59).timestamp()
     proyectos = json.load(open(a.proyectos, encoding="utf-8")) if a.proyectos else None
-    ses, msgs, uso = cargar(a.db, desde, hasta)
-    st = calcular(ses, msgs, uso, desde, hasta, proyectos, a.pausa)
+    ruta_ent = a.entregas or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "templates",
+                                          "entregas_ejemplo.json")
+    entregas = json.load(open(ruta_ent, encoding="utf-8")) if os.path.exists(ruta_ent) else {}
+    entregas = {k: v for k, v in entregas.items() if not k.startswith("_")}
+    ses, msgs, uso = cargar(a.db, desde, hasta, entregas)
+    st = calcular(ses, msgs, uso, desde, hasta, proyectos, a.pausa, a.correcciones or CORRECCION)
     json.dump(st, open(a.out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(json.dumps({k: st.get(k) for k in ("dias_activos", "dias_total", "mensajes_usuario", "conversaciones",
                                              "tareas_programadas", "subagentes")}, ensure_ascii=False))
