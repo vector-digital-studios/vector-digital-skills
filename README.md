@@ -2,10 +2,10 @@
 
 [![validar](https://github.com/vector-digital-studios/vector-digital-skills/actions/workflows/validar.yml/badge.svg)](https://github.com/vector-digital-studios/vector-digital-skills/actions/workflows/validar.yml)
 ![licencia MIT](https://img.shields.io/badge/licencia-MIT-FF6A00)
-![skills](https://img.shields.io/badge/skills-18-FF6A00)
+![skills](https://img.shields.io/badge/skills-19-FF6A00)
 ![idioma](https://img.shields.io/badge/idioma-espa%C3%B1ol%20%2B%20English-111214)
 
-**18 skills que usamos de verdad, a diario, en la operación de [Vector Digital Studios](https://github.com/vector-digital-studios)**,
+**19 skills que usamos de verdad, a diario, en la operación de [Vector Digital Studios](https://github.com/vector-digital-studios)**,
 limpiadas para que funcionen en tu máquina. Cada una trae su prueba automática, demo real y documentación en
 español e inglés. Funcionan en **Claude Code, Codex, Hermes Agent** o cualquier agente que lea `SKILL.md`.
 
@@ -22,6 +22,7 @@ regla tiene detrás un incidente que no queremos repetir. No publicamos nada que
 | Dominio | Skill | Qué resuelve | Versión |
 |---|---|---|---|
 | datos | [informe-movil](skills/datos/informe-movil/) | Markdown → informe HTML de un solo archivo pensado para el celular, **sellado** con pruebas reales a 390 px (desbordes, letra chica, botones intocables, contraste) | 1.0.0 |
+| datos | [rewind-anual](skills/datos/rewind-anual/) | Tu año con el agente en un **Wrapped**: lee el registro de conversaciones (días, horas efectivas, tokens, modelos, proyectos) y dibuja 12 tarjetas verticales para historias | 1.0.0 |
 | salud | [registro-comidas](skills/salud/registro-comidas/) | Le cuentas a tu agente (o le mandas una foto) lo que comiste → calorías y macros con base USDA → JSON por día → panel PWA sin servidor ni login | 1.0.0 |
 | seguridad | [ciberseguridad-vibecoder](skills/seguridad/ciberseguridad-vibecoder/) | Audita y blinda webs, apps, juegos y funciones de IA hechas con agentes: 44 controles, escáner pasivo y puerta antes de publicar | 1.1.0 |
 | seguridad | [sitio-privado-vercel](skills/seguridad/sitio-privado-vercel/) | Login real para un sitio estático en Vercel: cookie HttpOnly firmada, datos solo con sesión, límite de intentos y CSP con buzón de reportes, sin dependencias | 1.0.0 |
@@ -91,7 +92,7 @@ auditoría reduce riesgo, no lo elimina. Para reportar un problema de seguridad 
 
 ## English
 
-**18 production-tested skills for AI coding agents** (Claude Code, Codex, Hermes Agent, or anything that reads
+**19 production-tested skills for AI coding agents** (Claude Code, Codex, Hermes Agent, or anything that reads
 `SKILL.md`), written in Spanish with full English sections in every README. Each skill ships with an automated
 self-test, a real demo and no private data. Highlights: **informe-movil** (Markdown → mobile-first HTML report,
 verified at 390 px), **registro-comidas** (log meals by chatting with your agent → JSON + serverless PWA),

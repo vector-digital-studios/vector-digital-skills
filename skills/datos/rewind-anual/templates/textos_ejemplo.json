@@ -1,0 +1,29 @@
+{
+ "anio": "2026",
+ "marca": "Mi estudio",
+ "usuario": "Ana",
+ "agente": "su agente",
+ "color": "#FF6A00",
+ "portada_sub": "todo lo que construimos, rompimos, arreglamos y publicamos.",
+ "notas": {
+  "t01": "— con cariño, tu agente",
+  "t02": "Casi no te tomaste vacaciones.",
+  "t03": "Tu mes récord fue el de los «¿y si…?».",
+  "t05": "El proyecto que más conversación te pidió.",
+  "t06": "Clasificado por el título de cada conversación.",
+  "t07": "El turno de noche nunca se queja.",
+  "t08": "Cada número sale del registro, no de la memoria."
+ },
+ "proyecto1_extra": [["v1.0", "versión publicada"]],
+ "subtitulos_proyectos": {"Canal de ciencia": "guiones, voz y montaje", "Web de reservas": "diseño y despliegue"},
+ "tareas_destacadas": ["Boletín 8:00", "Copia de seguridad", "Vigía de disco", "Resumen del viernes"],
+ "vigias_activos": 6,
+ "celdas_extra": [["42", "informes entregados"], ["57", "skills en la biblioteca"]],
+ "nombres_modelos": {},
+ "perfil_titulo": "La que no firma<br>sin ver.",
+ "reglas": ["\"Sin prueba no hay aprobado.\"", "\"No inventes datos.\"", "\"Lo delegado se revisa.\""],
+ "perfil_pie": "Tus reglas, tal como las tiene tu agente en memoria.",
+ "cierre_titulo": "2027 empieza<br>con ventaja.",
+ "cierre_texto": "Lo difícil ya está construido; ahora toca cosechar.",
+ "firma": "— tu agente"
+}
